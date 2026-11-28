@@ -211,8 +211,10 @@ def frozen_guard(registry, policy):
     """Only previously selected IDs may be visible; maintenance cannot add sites."""
     cfg = policy["maintenance"]
     if cfg["mode"] != "frozen_roster" or any(cfg[k] is not False for k in
-            ("automatic_admission","automatic_dependency_updates","automatic_trial_removal")):
+            ("automatic_admission","automatic_trial_removal")):
         raise ValueError("Frozen maintenance policy changed")
+    if cfg.get("automatic_dependency_updates") and cfg.get("upstream_update_mode") != "pinned_validated_trial_only":
+        raise ValueError("Unknown update policy")
     roster = cfg["roster"]
     if len(roster) != len(set(roster)):
         raise ValueError("Duplicate frozen roster ID")
@@ -293,7 +295,7 @@ def compare_selected(registry, config, getter=fetch_json):
         api = remote.get("api")
         if isinstance(api,str) and api.startswith("./"):
             from urllib.parse import quote
-            api = "https://raw.githubusercontent.com/qist/tvbox/" + s["upstream_ref"] + "/" + quote(api[2:], safe="/")
+            api = "https://raw.githubusercontent.com/qist/tvbox/" + s.get("release_ref", s["upstream_ref"]) + "/" + quote(api[2:], safe="/")
         fields = [k for k in ("type","ext","searchable","quickSearch","filterable","changeable","playerType","genre")
                   if remote.get(k) != entry.get(k)]
         if api != entry["api"]:
@@ -343,6 +345,7 @@ def maintenance_snapshot(registry, policy, deps, upstreams, old, mode="full",
                 issues.append({"scope":field,"id":sid,"status":status})
     snapshot["status"] = "frozen_roster_monitored"
     snapshot["note"] = "Metadata and integrity checks only; device playback feedback is separate."
+    snapshot["release_retest_required"] = [s["id"] for s in registry["sites"] if s.get("release_retest_required")]
     snapshot["maintenance"] = {"mode":"frozen_roster","status":"review_required" if issues else "checked",
                                "issues":issues,"retained":sum(s["status"]=="trial_verified" for s in registry["sites"]),
                                "last_run_on":date,"playback_test":"not_performed"}

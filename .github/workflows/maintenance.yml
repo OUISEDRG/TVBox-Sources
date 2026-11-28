@@ -3,6 +3,8 @@ on:
   push:
     branches: [main]
     paths: ['scripts/**', 'config/**', '.github/workflows/maintenance.yml', 'preview.json', 'tvbox.json', 'sources/**']
+  pull_request:
+    branches: [main]
   schedule:
     - cron: '30 20 * * *'
     - cron: '0 2,14 * * *'
@@ -43,7 +45,7 @@ jobs:
         with:
           ref: main
           persist-credentials: false
-      - name: Run frozen roster maintenance
+      - name: Run retained roster maintenance
         env:
           MODE: ${{ inputs.mode }}
           SCHEDULE: ${{ github.event.schedule }}
@@ -54,22 +56,23 @@ jobs:
           python3 scripts/sync.py --check
           python3 scripts/test.py
           case "$MODE" in
-            sync|health|full) python3 scripts/health.py --mode "$MODE" ;;
+            sync|full) python3 scripts/follow_upstream.py; python3 scripts/health.py --mode full ;;
+            health) python3 scripts/health.py --mode health ;;
             preview|build) python3 scripts/sync.py --check ;;
             *) exit 1 ;;
           esac
           python3 scripts/sync.py --check
           python3 scripts/test.py
-          git diff --exit-code -- . ':!reports/health.json'
-      - name: Publish report only
+          git diff --exit-code -- . ':!reports/health.json' ':!config/registry.json' ':!config/dependencies.json' ':!preview.json'
+      - name: Publish validated trial configuration and report
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -eu
-          git add -- reports/health.json
+          git add -- reports/health.json config/registry.json config/dependencies.json preview.json
           if git diff --cached --quiet; then exit 0; fi
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git commit -m 'chore: frozen roster maintenance report'
+          git commit -m 'chore: synchronize retained upstream releases'
           gh auth setup-git
           git push origin HEAD:main

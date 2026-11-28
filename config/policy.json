@@ -43,7 +43,7 @@
       "yiqi"
     ],
     "automatic_admission": false,
-    "automatic_dependency_updates": false,
+    "automatic_dependency_updates": true,
     "automatic_trial_removal": false,
     "user_operational_acceptance": {
       "recorded_on": "2026-11-25",
@@ -54,6 +54,7 @@
       "independent_verification": "not_completed",
       "formal_review_gate_unchanged": true,
       "integrity_checks_retained": true
-    }
+    },
+    "upstream_update_mode": "pinned_validated_trial_only"
   }
 }

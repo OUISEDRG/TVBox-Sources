@@ -89,7 +89,7 @@ def build(registry, policy, deps, health=None):
                 require(https_url(entry["api"]) and s.get("dependency_id") is None, "Invalid trial direct API")
             elif entry["type"] == 3:
                 dep = trial_dependencies.get(s.get("dependency_id"), {})
-                ref = s.get("upstream_ref", "")
+                ref = s.get("release_ref", s.get("upstream_ref", ""))
                 require(re.fullmatch(r"[0-9a-f]{40}", ref) is not None and s.get("upstream") == "qist/tvbox", "Invalid trial pin")
                 prefix = "https://raw.githubusercontent.com/qist/tvbox/" + ref + "/"
                 if s.get("dependency_id") == "qist-spider":

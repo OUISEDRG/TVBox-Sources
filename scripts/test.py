@@ -287,5 +287,50 @@ class MaintenanceTests(unittest.TestCase):
         result = build({"sites":[site("main", status="watch", primary_for=["series"]),site("backup")]}, read("config/policy.json"),read("config/dependencies.json"))
         self.assertEqual(result["sources/series.json"]["sites"][0]["key"], "backup")
 
+
+    def test_follow_upstream_holds_on_unavailable(self):
+        from follow_upstream import plan
+        registry, policy, deps = (read(p) for p in
+            ("config/registry.json","config/policy.json","config/dependencies.json"))
+        before = copy.deepcopy((registry, policy, deps))
+        with self.assertRaises(ValueError):
+            plan(registry, policy, deps, json_getter=lambda url: ("unknown", None))
+        self.assertEqual((registry, policy, deps), before)
+
+    def test_follow_upstream_pins_and_preserves_feedback(self):
+        from follow_upstream import plan, RAW, API, PATHS
+        registry, policy, deps = (read(p) for p in
+            ("config/registry.json","config/policy.json","config/dependencies.json"))
+        head = "a" * 40
+        data = b"new dependency fixture"
+        md5 = hashlib.md5(data, usedforsecurity=False).hexdigest()
+        blob = hashlib.sha1(("blob " + str(len(data)) + "\0").encode() + data).hexdigest()
+        sites = []
+        for s in registry["sites"]:
+            if s["status"] not in ("trial","trial_verified"):
+                continue
+            entry = copy.deepcopy(s["trial_entry"])
+            entry["key"] = s["upstream_key"]
+            if s.get("dependency_id") == "qist-python":
+                entry["api"] = "./" + PATHS["qist-python"]
+            sites.append(entry)
+        def meta(url):
+            if url == API + "git/ref/heads/master":
+                return "ok", {"object":{"sha":head}}
+            if url == RAW + head + "/jsm.json":
+                return "ok", {"sites":sites,"spider":"./jar/spider.jar;md5;"+md5}
+            return "ok", {"sha":blob,"size":len(data)}
+        new, nd, outputs, result = plan(registry, policy, deps, meta, lambda url:("ok",data))
+        self.assertEqual(result["status"],"updated")
+        self.assertEqual(len(outputs["preview.json"]["sites"]),len(policy["maintenance"]["roster"]))
+        self.assertIn(head,outputs["preview.json"]["spider"])
+        for old, current in zip(registry["sites"],new["sites"]):
+            self.assertEqual(old["playback_feedback"],current["playback_feedback"])
+            if old["status"] == "isolated":
+                self.assertEqual(old,current)
+            elif old.get("dependency_id"):
+                self.assertTrue(current["release_retest_required"])
+                self.assertEqual(current["release_ref"],head)
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
