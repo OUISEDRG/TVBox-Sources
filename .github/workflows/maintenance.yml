@@ -3,6 +3,8 @@ on:
   push:
     branches: [main]
     paths: ['scripts/**', 'config/**', '.github/workflows/maintenance.yml', 'preview.json', 'tvbox.json', 'sources/**']
+  pull_request:
+    branches: [main]
   schedule:
     - cron: '30 20 * * *'
     - cron: '0 2,14 * * *'
@@ -28,12 +30,15 @@ jobs:
           persist-credentials: false
       - run: python3 scripts/sync.py --check
       - run: python3 scripts/test.py
+      - name: Validate real upstream candidate without publishing
+        if: github.event_name == 'pull_request'
+        run: PYTHONPATH=scripts python3 -c 'from follow_upstream import plan; from sync import read; print(plan(read("config/registry.json"), read("config/policy.json"), read("config/dependencies.json"))[3])'
       - name: Live read-only maintenance verification
         if: github.event_name == 'push'
         run: python3 scripts/health.py --mode full --dry-run
   maintain:
     needs: check
-    if: github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.mode != 'check'))
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.mode != 'check'))
     permissions:
       contents: write
     runs-on: ubuntu-latest
@@ -43,33 +48,35 @@ jobs:
         with:
           ref: main
           persist-credentials: false
-      - name: Run frozen roster maintenance
+      - name: Run retained roster maintenance
         env:
           MODE: ${{ inputs.mode }}
           SCHEDULE: ${{ github.event.schedule }}
         run: |
           set -eu
+          if [ "$GITHUB_EVENT_NAME" = "push" ]; then MODE=full; fi
           if [ "$SCHEDULE" = "30 20 * * *" ]; then MODE=health; fi
           if [ "$SCHEDULE" = "0 2,14 * * *" ]; then MODE=sync; fi
           python3 scripts/sync.py --check
           python3 scripts/test.py
           case "$MODE" in
-            sync|health|full) python3 scripts/health.py --mode "$MODE" ;;
+            sync|full) python3 scripts/follow_upstream.py; python3 scripts/health.py --mode full ;;
+            health) python3 scripts/health.py --mode health ;;
             preview|build) python3 scripts/sync.py --check ;;
             *) exit 1 ;;
           esac
           python3 scripts/sync.py --check
           python3 scripts/test.py
-          git diff --exit-code -- . ':!reports/health.json'
-      - name: Publish report only
+          git diff --exit-code -- . ':!reports/health.json' ':!config/registry.json' ':!config/dependencies.json' ':!preview.json'
+      - name: Publish validated trial configuration and report
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -eu
-          git add -- reports/health.json
+          git add -- reports/health.json config/registry.json config/dependencies.json preview.json
           if git diff --cached --quiet; then exit 0; fi
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git commit -m 'chore: frozen roster maintenance report'
+          git commit -m 'chore: synchronize retained upstream releases'
           gh auth setup-git
           git push origin HEAD:main
