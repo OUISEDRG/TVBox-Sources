@@ -442,27 +442,9 @@
     }
   },
   "upstream_sync": {
-    "status": "updated",
+    "status": "checked",
     "upstream_ref": "6b4d54bc6f553a64a2d7f806f0ad85ffbd3d6e6b",
-    "affected_sites": [
-      "tsukimi",
-      "xifan",
-      "hongguo",
-      "qimao",
-      "kanju",
-      "dongpian",
-      "duboku",
-      "guazi",
-      "ikanbot",
-      "hanquan",
-      "bashi",
-      "giri",
-      "huazi",
-      "hema",
-      "weiguan",
-      "haokan",
-      "yiqi"
-    ],
+    "affected_sites": [],
     "device_playback": "not_tested",
     "security_review": "unverified",
     "checked_on": "2026-11-29"
