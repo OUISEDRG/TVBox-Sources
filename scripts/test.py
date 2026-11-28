@@ -149,6 +149,7 @@ class ConfigurationTests(unittest.TestCase):
         original = next(s for s in registry["sites"] if s["id"] == "changzhang")
         # Synthetic fixture only; the real failed site must remain isolated.
         s = {**original, "status":"trial", "playback_verified":False, "reenable_requires_user_retest":False}
+        s["release_ref"] = next(d["url"].split("/")[5] for d in deps["trial_dependencies"] if d["id"] == "qist-spider")
         result = build({"sites":[s]}, self.policy, deps)
         self.assertEqual(result["preview.json"]["sites"][0]["ext"], s["trial_entry"]["ext"])
         for bad in ["http://example.com", "https://example.com/path", "https://u:p@example.com", "https://example.com/?x=1", {"url":"https://example.com"}]:
