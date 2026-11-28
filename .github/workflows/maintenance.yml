@@ -30,12 +30,15 @@ jobs:
           persist-credentials: false
       - run: python3 scripts/sync.py --check
       - run: python3 scripts/test.py
+      - name: Validate real upstream candidate without publishing
+        if: github.event_name == 'pull_request'
+        run: PYTHONPATH=scripts python3 -c 'from follow_upstream import plan; from sync import read; print(plan(read("config/registry.json"), read("config/policy.json"), read("config/dependencies.json"))[3])'
       - name: Live read-only maintenance verification
         if: github.event_name == 'push'
         run: python3 scripts/health.py --mode full --dry-run
   maintain:
     needs: check
-    if: github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.mode != 'check'))
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.mode != 'check'))
     permissions:
       contents: write
     runs-on: ubuntu-latest
@@ -51,6 +54,7 @@ jobs:
           SCHEDULE: ${{ github.event.schedule }}
         run: |
           set -eu
+          if [ "$GITHUB_EVENT_NAME" = "push" ]; then MODE=full; fi
           if [ "$SCHEDULE" = "30 20 * * *" ]; then MODE=health; fi
           if [ "$SCHEDULE" = "0 2,14 * * *" ]; then MODE=sync; fi
           python3 scripts/sync.py --check
