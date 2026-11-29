@@ -218,9 +218,9 @@
     },
     "qist-python": {
       "status": "integrity_ok",
-      "sha256": "4aa49c9d564369711cff01c354f33ed3a2dc1f379ba47d716dce8d45eab5440a",
+      "sha256": "7162cd2bee50d78f44c81c4e27cfcc94a8a0e593ac014e97e7e96e2e50f14411",
       "git_blob_match": true,
-      "bytes": 441237,
+      "bytes": 444427,
       "executed": false,
       "security_review": "unverified"
     }
@@ -437,14 +437,16 @@
     },
     "qist-python": {
       "status": "unchanged",
-      "sha256": "4aa49c9d564369711cff01c354f33ed3a2dc1f379ba47d716dce8d45eab5440a",
+      "sha256": "7162cd2bee50d78f44c81c4e27cfcc94a8a0e593ac014e97e7e96e2e50f14411",
       "executed": false
     }
   },
   "upstream_sync": {
-    "status": "checked",
-    "upstream_ref": "6b4d54bc6f553a64a2d7f806f0ad85ffbd3d6e6b",
-    "affected_sites": [],
+    "status": "updated",
+    "upstream_ref": "dcf43afa80fe93753404c9074d7263e53b55fe11",
+    "affected_sites": [
+      "hongguo"
+    ],
     "device_playback": "not_tested",
     "security_review": "unverified",
     "checked_on": "2026-11-29"
