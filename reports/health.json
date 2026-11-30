@@ -6,9 +6,9 @@
   "upstream_audit": {
     "qist": {
       "status": "readable",
-      "site_count": 161,
+      "site_count": 160,
       "types": {
-        "3": 146,
+        "3": 145,
         "1": 14,
         "0": 1
       },
@@ -239,8 +239,7 @@
       "changed_fields": []
     },
     "hongguo": {
-      "status": "unchanged",
-      "changed_fields": []
+      "status": "missing_upstream"
     },
     "qimao": {
       "status": "unchanged",
@@ -423,8 +422,19 @@
   },
   "maintenance": {
     "mode": "frozen_roster",
-    "status": "checked",
-    "issues": [],
+    "status": "review_required",
+    "issues": [
+      {
+        "scope": "upstream_dependency_changes",
+        "id": "qist-spider",
+        "status": "changed_upstream"
+      },
+      {
+        "scope": "retained_upstream",
+        "id": "hongguo",
+        "status": "missing_upstream"
+      }
+    ],
     "retained": 18,
     "last_run_on": "2026-11-30",
     "playback_test": "not_performed"
@@ -432,8 +442,8 @@
   "health_checked_on": "2026-11-30",
   "upstream_dependency_changes": {
     "qist-spider": {
-      "status": "unchanged",
-      "sha256": "dae089b55d7803d3fedec1a7b34bb58a3d9af100faddaba5cbda3b409f3a4183",
+      "status": "changed_upstream",
+      "sha256": "47ea318509951b300ca628907f1b4fd4bca832796430eae8f1668c691d21d69c",
       "executed": false
     },
     "qist-python": {
@@ -443,13 +453,8 @@
     }
   },
   "upstream_sync": {
-    "status": "updated",
-    "upstream_ref": "993412734f4f3adf55d89123495da734dffd6905",
-    "affected_sites": [
-      "hongguo"
-    ],
-    "device_playback": "not_tested",
-    "security_review": "unverified",
+    "status": "held_last_config",
+    "reason": "missing or duplicate retained upstream key: hongguo",
     "checked_on": "2026-11-30"
   },
   "release_retest_required": [
