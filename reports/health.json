@@ -36,9 +36,9 @@
     },
     "wangerxiao": {
       "status": "readable",
-      "site_count": 95,
+      "site_count": 98,
       "types": {
-        "3": 95
+        "3": 98
       },
       "global_spider": true,
       "admission": "blocked_pending_rights_and_security_review"
@@ -210,9 +210,9 @@
   "dependency_integrity": {
     "qist-spider": {
       "status": "integrity_ok",
-      "sha256": "35493abcb2817a2e2c1eeb78f9b7c97af084293bd40f331506deff082fb12b12",
+      "sha256": "54dac97b74176947dcf98cf19a6eb28c7d3c1c52b8a1782114bf1e631d1634e0",
       "git_blob_match": true,
-      "bytes": 1704212,
+      "bytes": 1782036,
       "executed": false,
       "security_review": "unverified"
     },
@@ -434,7 +434,7 @@
   "upstream_dependency_changes": {
     "qist-spider": {
       "status": "unchanged",
-      "sha256": "35493abcb2817a2e2c1eeb78f9b7c97af084293bd40f331506deff082fb12b12",
+      "sha256": "54dac97b74176947dcf98cf19a6eb28c7d3c1c52b8a1782114bf1e631d1634e0",
       "executed": false
     },
     "qist-python": {
@@ -445,7 +445,7 @@
   },
   "upstream_sync": {
     "status": "updated",
-    "upstream_ref": "a4179c77037dabb34c79c8a157e60dba717ab569",
+    "upstream_ref": "bc6f99c763d2e4250ec4ca951689720b23aded45",
     "affected_sites": [
       "tsukimi",
       "xifan",
