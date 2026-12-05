@@ -6,9 +6,9 @@
   "upstream_audit": {
     "qist": {
       "status": "readable",
-      "site_count": 164,
+      "site_count": 163,
       "types": {
-        "3": 149,
+        "3": 148,
         "1": 14,
         "0": 1
       },
@@ -210,9 +210,9 @@
   "dependency_integrity": {
     "qist-spider": {
       "status": "integrity_ok",
-      "sha256": "54dac97b74176947dcf98cf19a6eb28c7d3c1c52b8a1782114bf1e631d1634e0",
+      "sha256": "d42ae5a6785aa58e2fd8620e99a4ab8d589533465c74ba2c585b97469fee4bd5",
       "git_blob_match": true,
-      "bytes": 1782036,
+      "bytes": 1777940,
       "executed": false,
       "security_review": "unverified"
     },
@@ -434,7 +434,7 @@
   "upstream_dependency_changes": {
     "qist-spider": {
       "status": "unchanged",
-      "sha256": "54dac97b74176947dcf98cf19a6eb28c7d3c1c52b8a1782114bf1e631d1634e0",
+      "sha256": "d42ae5a6785aa58e2fd8620e99a4ab8d589533465c74ba2c585b97469fee4bd5",
       "executed": false
     },
     "qist-python": {
@@ -444,9 +444,27 @@
     }
   },
   "upstream_sync": {
-    "status": "checked",
-    "upstream_ref": "bc6f99c763d2e4250ec4ca951689720b23aded45",
-    "affected_sites": [],
+    "status": "updated",
+    "upstream_ref": "3f18414bf28f409b771657bef2fc6d2777f4a585",
+    "affected_sites": [
+      "tsukimi",
+      "xifan",
+      "hongguo",
+      "qimao",
+      "kanju",
+      "dongpian",
+      "duboku",
+      "guazi",
+      "ikanbot",
+      "hanquan",
+      "bashi",
+      "giri",
+      "huazi",
+      "hema",
+      "weiguan",
+      "haokan",
+      "yiqi"
+    ],
     "device_playback": "not_tested",
     "security_review": "unverified",
     "checked_on": "2026-12-05"
