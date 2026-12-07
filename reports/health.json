@@ -6,9 +6,9 @@
   "upstream_audit": {
     "qist": {
       "status": "readable",
-      "site_count": 162,
+      "site_count": 161,
       "types": {
-        "3": 147,
+        "3": 146,
         "1": 14,
         "0": 1
       },
@@ -444,9 +444,11 @@
     }
   },
   "upstream_sync": {
-    "status": "checked",
-    "upstream_ref": "0ca8daf182aae8200f79222a09211fb4dd4ad281",
-    "affected_sites": [],
+    "status": "updated",
+    "upstream_ref": "cee931d6f0a62eb0fb8bd0782994c806f760e500",
+    "affected_sites": [
+      "hongguo"
+    ],
     "device_playback": "not_tested",
     "security_review": "unverified",
     "checked_on": "2026-12-07"
