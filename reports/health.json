@@ -8,8 +8,8 @@
       "status": "readable",
       "site_count": 161,
       "types": {
-        "3": 146,
-        "1": 14,
+        "3": 145,
+        "1": 15,
         "0": 1
       },
       "global_spider": true,
@@ -210,7 +210,7 @@
   "dependency_integrity": {
     "qist-spider": {
       "status": "integrity_ok",
-      "sha256": "3e8bc9714dbe38248a7482c75b0b8f2f1aedd0da8c26a9ac167cf53b062c1795",
+      "sha256": "7ce8def4d918990d673c8269d11eefe9e593a159b9a56ec052f587e63c95f94d",
       "git_blob_match": true,
       "bytes": 1777940,
       "executed": false,
@@ -434,7 +434,7 @@
   "upstream_dependency_changes": {
     "qist-spider": {
       "status": "unchanged",
-      "sha256": "3e8bc9714dbe38248a7482c75b0b8f2f1aedd0da8c26a9ac167cf53b062c1795",
+      "sha256": "7ce8def4d918990d673c8269d11eefe9e593a159b9a56ec052f587e63c95f94d",
       "executed": false
     },
     "qist-python": {
@@ -444,9 +444,27 @@
     }
   },
   "upstream_sync": {
-    "status": "checked",
-    "upstream_ref": "cee931d6f0a62eb0fb8bd0782994c806f760e500",
-    "affected_sites": [],
+    "status": "updated",
+    "upstream_ref": "8af4bfda279960d4e70b9959776e4270c13f22a9",
+    "affected_sites": [
+      "tsukimi",
+      "xifan",
+      "hongguo",
+      "qimao",
+      "kanju",
+      "dongpian",
+      "duboku",
+      "guazi",
+      "ikanbot",
+      "hanquan",
+      "bashi",
+      "giri",
+      "huazi",
+      "hema",
+      "weiguan",
+      "haokan",
+      "yiqi"
+    ],
     "device_playback": "not_tested",
     "security_review": "unverified",
     "checked_on": "2026-12-09"
