@@ -128,7 +128,7 @@
         "anime"
       ],
       "release_retest_required": true,
-      "release_ref": "8af4bfda279960d4e70b9959776e4270c13f22a9"
+      "release_ref": "5251ddb79f1b315274f2de6c04224c2cb323332b"
     },
     {
       "id": "xifan",
@@ -161,7 +161,7 @@
         "upstream_ref": "f3718ef6811fc7fcf0ef4c12227618dbefebfcd8"
       },
       "release_retest_required": true,
-      "release_ref": "8af4bfda279960d4e70b9959776e4270c13f22a9"
+      "release_ref": "5251ddb79f1b315274f2de6c04224c2cb323332b"
     },
     {
       "id": "hongguo",
@@ -174,7 +174,7 @@
       "upstream_key": "红果短剧",
       "upstream_ref": "f3718ef6811fc7fcf0ef4c12227618dbefebfcd8",
       "type": 3,
-      "api": "https://raw.githubusercontent.com/qist/tvbox/8af4bfda279960d4e70b9959776e4270c13f22a9/py/%E7%BA%A2%E6%9E%9C%E7%9F%AD%E5%89%A7.py",
+      "api": "https://raw.githubusercontent.com/qist/tvbox/5251ddb79f1b315274f2de6c04224c2cb323332b/py/%E7%BA%A2%E6%9E%9C%E7%9F%AD%E5%89%A7.py",
       "dependency_id": "qist-python",
       "authorization_reviewed": false,
       "security_reviewed": false,
@@ -185,7 +185,7 @@
         "key": "hongguo",
         "name": "红果短剧",
         "type": 3,
-        "api": "https://raw.githubusercontent.com/qist/tvbox/8af4bfda279960d4e70b9959776e4270c13f22a9/py/%E7%BA%A2%E6%9E%9C%E7%9F%AD%E5%89%A7.py",
+        "api": "https://raw.githubusercontent.com/qist/tvbox/5251ddb79f1b315274f2de6c04224c2cb323332b/py/%E7%BA%A2%E6%9E%9C%E7%9F%AD%E5%89%A7.py",
         "genre": "shortdrama"
       },
       "playback_feedback": {
@@ -198,7 +198,7 @@
         "short"
       ],
       "release_retest_required": true,
-      "release_ref": "8af4bfda279960d4e70b9959776e4270c13f22a9"
+      "release_ref": "5251ddb79f1b315274f2de6c04224c2cb323332b"
     },
     {
       "id": "qimao",
@@ -232,7 +232,7 @@
         "upstream_ref": "f3718ef6811fc7fcf0ef4c12227618dbefebfcd8"
       },
       "release_retest_required": true,
-      "release_ref": "8af4bfda279960d4e70b9959776e4270c13f22a9"
+      "release_ref": "5251ddb79f1b315274f2de6c04224c2cb323332b"
     },
     {
       "id": "kanju",
@@ -269,7 +269,7 @@
         "series"
       ],
       "release_retest_required": true,
-      "release_ref": "8af4bfda279960d4e70b9959776e4270c13f22a9"
+      "release_ref": "5251ddb79f1b315274f2de6c04224c2cb323332b"
     },
     {
       "id": "dongpian",
@@ -303,7 +303,7 @@
         "upstream_ref": "f3718ef6811fc7fcf0ef4c12227618dbefebfcd8"
       },
       "release_retest_required": true,
-      "release_ref": "8af4bfda279960d4e70b9959776e4270c13f22a9"
+      "release_ref": "5251ddb79f1b315274f2de6c04224c2cb323332b"
     },
     {
       "id": "xingchen",
@@ -372,7 +372,7 @@
         "upstream_ref": "f3718ef6811fc7fcf0ef4c12227618dbefebfcd8"
       },
       "release_retest_required": true,
-      "release_ref": "8af4bfda279960d4e70b9959776e4270c13f22a9"
+      "release_ref": "5251ddb79f1b315274f2de6c04224c2cb323332b"
     },
     {
       "id": "guazi",
@@ -406,7 +406,7 @@
         "upstream_ref": "f3718ef6811fc7fcf0ef4c12227618dbefebfcd8"
       },
       "release_retest_required": true,
-      "release_ref": "8af4bfda279960d4e70b9959776e4270c13f22a9"
+      "release_ref": "5251ddb79f1b315274f2de6c04224c2cb323332b"
     },
     {
       "id": "ikanbot",
@@ -443,7 +443,7 @@
         "upstream_ref": "f3718ef6811fc7fcf0ef4c12227618dbefebfcd8"
       },
       "release_retest_required": true,
-      "release_ref": "8af4bfda279960d4e70b9959776e4270c13f22a9"
+      "release_ref": "5251ddb79f1b315274f2de6c04224c2cb323332b"
     },
     {
       "id": "hanquan",
@@ -479,7 +479,7 @@
         "upstream_ref": "f3718ef6811fc7fcf0ef4c12227618dbefebfcd8"
       },
       "release_retest_required": true,
-      "release_ref": "8af4bfda279960d4e70b9959776e4270c13f22a9"
+      "release_ref": "5251ddb79f1b315274f2de6c04224c2cb323332b"
     },
     {
       "id": "web1905",
@@ -549,7 +549,7 @@
         "upstream_ref": "f3718ef6811fc7fcf0ef4c12227618dbefebfcd8"
       },
       "release_retest_required": true,
-      "release_ref": "8af4bfda279960d4e70b9959776e4270c13f22a9"
+      "release_ref": "5251ddb79f1b315274f2de6c04224c2cb323332b"
     },
     {
       "id": "giri",
@@ -582,7 +582,7 @@
         "upstream_ref": "f3718ef6811fc7fcf0ef4c12227618dbefebfcd8"
       },
       "release_retest_required": true,
-      "release_ref": "8af4bfda279960d4e70b9959776e4270c13f22a9"
+      "release_ref": "5251ddb79f1b315274f2de6c04224c2cb323332b"
     },
     {
       "id": "huazi",
@@ -615,7 +615,7 @@
         "upstream_ref": "f3718ef6811fc7fcf0ef4c12227618dbefebfcd8"
       },
       "release_retest_required": true,
-      "release_ref": "8af4bfda279960d4e70b9959776e4270c13f22a9"
+      "release_ref": "5251ddb79f1b315274f2de6c04224c2cb323332b"
     },
     {
       "id": "hema",
@@ -649,7 +649,7 @@
         "upstream_ref": "f3718ef6811fc7fcf0ef4c12227618dbefebfcd8"
       },
       "release_retest_required": true,
-      "release_ref": "8af4bfda279960d4e70b9959776e4270c13f22a9"
+      "release_ref": "5251ddb79f1b315274f2de6c04224c2cb323332b"
     },
     {
       "id": "weiguan",
@@ -683,7 +683,7 @@
         "upstream_ref": "f3718ef6811fc7fcf0ef4c12227618dbefebfcd8"
       },
       "release_retest_required": true,
-      "release_ref": "8af4bfda279960d4e70b9959776e4270c13f22a9"
+      "release_ref": "5251ddb79f1b315274f2de6c04224c2cb323332b"
     },
     {
       "id": "haokan",
@@ -717,7 +717,7 @@
         "upstream_ref": "f3718ef6811fc7fcf0ef4c12227618dbefebfcd8"
       },
       "release_retest_required": true,
-      "release_ref": "8af4bfda279960d4e70b9959776e4270c13f22a9"
+      "release_ref": "5251ddb79f1b315274f2de6c04224c2cb323332b"
     },
     {
       "id": "yiqi",
@@ -754,7 +754,7 @@
         "upstream_ref": "f3718ef6811fc7fcf0ef4c12227618dbefebfcd8"
       },
       "release_retest_required": true,
-      "release_ref": "8af4bfda279960d4e70b9959776e4270c13f22a9"
+      "release_ref": "5251ddb79f1b315274f2de6c04224c2cb323332b"
     },
     {
       "id": "changzhang",
