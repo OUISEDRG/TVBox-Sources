@@ -457,8 +457,30 @@
     }
   },
   "upstream_sync": {
-    "status": "held_last_config",
-    "reason": "new ext origin requires review",
+    "status": "updated",
+    "upstream_ref": "0fd9db4657b33e386092044c41c370777242698f",
+    "blocked_sites": {},
+    "held_dependencies": [],
+    "affected_sites": [
+      "tsukimi",
+      "xifan",
+      "hongguo",
+      "qimao",
+      "kanju",
+      "dongpian",
+      "duboku",
+      "ikanbot",
+      "hanquan",
+      "bashi",
+      "giri",
+      "huazi",
+      "hema",
+      "weiguan",
+      "haokan",
+      "yiqi"
+    ],
+    "device_playback": "not_tested",
+    "security_review": "unverified",
     "checked_on": "2026-12-13"
   },
   "release_retest_required": [

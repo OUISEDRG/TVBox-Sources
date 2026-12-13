@@ -55,3 +55,7 @@ FongMi 影视配置管理仓库 · 少而精 · 稳定优先 · V1.0
 
 ## 2026-11-29 上游跟随策略（取代旧版依赖冻结约定）
 现有18个节点名单、排序及人工隔离锁不变；仅候选订阅跟随 qist/tvbox 的已验证结构更新，每日10:00/22:00自动同步，手动 full/sync 可立即检查。解析同一不可变提交，校验依赖 Git blob、大小、SHA-256 和 JAR 上游 MD5，构建及测试成功后原子 Git 提交。异常保留旧配置；未知站点、类型变化、新域名和未知依赖路径不自动导入。旧版真机反馈仍属原提交，新版本标记 release_retest_required，不代表新版本安全或真实播放已验证。正式入口不变，Git 历史可回滚。自动更新不执行第三方代码，不证明授权或安全。
+
+## 2026-12-13: partial synchronization and temporary isolation
+
+The frozen roster retains all 18 selected IDs. Guazi is temporarily isolated from the preview (17 visible); its previous successful playback feedback is preserved. The new ext origins are not approved. Updates may proceed for independent sites; a blocked site sharing the global JAR holds that dependency group as a unit rather than mixing incompatible pins. Structured ext objects are accepted only for explicit per-site approved HTTPS origin lists. The formal configuration is unchanged. A future manual review and device retest are required before restoring Guazi. Integrity checks do not prove playback, authorization, or code safety.

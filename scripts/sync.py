@@ -32,6 +32,22 @@ def https_url(value):
     except ValueError:
         return False
 
+def validate_trial_ext(value, site, policy):
+    require(site.get("type") == 3 and site.get("dependency_id") == "qist-spider",
+            "Invalid trial ext dependency")
+    def origin(v):
+        return isinstance(v, str) and re.fullmatch(r"https://[A-Za-z0-9.-]+/?", v) is not None and https_url(v)
+    if isinstance(value, str):
+        require(origin(value), "Invalid trial ext: HTTPS origin only")
+        return
+    require(isinstance(value, dict) and set(value) == {"site"}, "Invalid trial ext: unsupported object shape")
+    items = value["site"]
+    require(isinstance(items, list) and 0 < len(items) <= 20 and all(origin(v) for v in items),
+            "Invalid trial ext origin list")
+    require(len(set(items)) == len(items), "Invalid trial ext: duplicate origin")
+    approved = policy.get("maintenance", {}).get("approved_ext_origins", {}).get(site["id"], [])
+    require(all(v in approved for v in items), "new ext origin requires review")
+
 def build(registry, policy, deps, health=None):
     health = health or {}
     require(policy["categories"] == LIMITS and policy["base_url"] == BASE
@@ -81,10 +97,7 @@ def build(registry, policy, deps, health=None):
             require(entry.get("key") == sid and entry.get("name") == s.get("name") and entry.get("api") == s.get("api") and entry.get("type") == s.get("type"), "Trial identity mismatch")
             require(set(entry) <= {"key","name","type","api","searchable","quickSearch","filterable","changeable","playerType","genre","categories","ext"}, "Unexpected trial fields")
             if "ext" in entry:
-                require(entry["type"] == 3 and s.get("dependency_id") == "qist-spider"
-                        and isinstance(entry["ext"], str)
-                        and re.fullmatch(r"https://[A-Za-z0-9.-]+/?", entry["ext"]) is not None
-                        and https_url(entry["ext"]), "Invalid trial ext: HTTPS origin only")
+                validate_trial_ext(entry["ext"], s, policy)
             if entry["type"] == 1:
                 require(https_url(entry["api"]) and s.get("dependency_id") is None, "Invalid trial direct API")
             elif entry["type"] == 3:

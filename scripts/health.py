@@ -343,6 +343,9 @@ def maintenance_snapshot(registry, policy, deps, upstreams, old, mode="full",
             status = rec.get("status")
             if status not in ("integrity_ok","unchanged","ok","dependency_only") or rec.get("dependency_status","integrity_ok") != "integrity_ok":
                 issues.append({"scope":field,"id":sid,"status":status})
+    for s in registry["sites"]:
+        if s.get("isolation_reason") == "homepage_unavailable_and_new_ext_origin_review":
+            issues.append({"scope":"manual_isolation","id":s["id"],"status":"review_required"})
     snapshot["status"] = "frozen_roster_monitored"
     snapshot["note"] = "Metadata and integrity checks only; device playback feedback is separate."
     snapshot["release_retest_required"] = [s["id"] for s in registry["sites"] if s.get("release_retest_required")]

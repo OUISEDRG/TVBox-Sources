@@ -264,7 +264,7 @@ class MaintenanceTests(unittest.TestCase):
                                  dep_getter=lambda url:("unknown",None),
                                  json_getter=lambda url:("unknown",None))
         self.assertEqual((registry,policy,deps), before)
-        self.assertEqual(len(r["trial_health"]),len(policy["maintenance"]["roster"]))
+        self.assertEqual(len(r["trial_health"]),sum(s["status"]=="trial_verified" for s in registry["sites"]))
         self.assertEqual(r["maintenance"]["status"],"review_required")
         self.assertEqual(r["maintenance"]["playback_test"],"not_performed")
     def test_upstream_diff_metadata_only(self):
@@ -298,6 +298,57 @@ class MaintenanceTests(unittest.TestCase):
             plan(registry, policy, deps, json_getter=lambda url: ("unknown", None))
         self.assertEqual((registry, policy, deps), before)
 
+    def test_follow_upstream_partial_hold_and_approved_ext(self):
+        from follow_upstream import plan, RAW, API, PATHS
+        registry, policy, deps = (read(p) for p in
+            ("config/registry.json","config/policy.json","config/dependencies.json"))
+        # Exercise a synthetic active copy, even while the actual site is isolated.
+        target = next(s for s in registry["sites"] if s["id"] == "guazi")
+        if target["status"] == "isolated":
+            target.update(status="trial_verified", playback_verified=True,
+                          reenable_requires_user_retest=False)
+            target["release_ref"] = next(d["url"].split("/")[5] for d in deps["trial_dependencies"] if d["id"] == "qist-spider")
+        head = "b" * 40
+        data = b"new dependency fixture"
+        md5 = hashlib.md5(data, usedforsecurity=False).hexdigest()
+        blob = hashlib.sha1(("blob " + str(len(data)) + "\0").encode() + data).hexdigest()
+        sites = []
+        ext = {"site": ["https://example.com", "https://example.org"]}
+        for s in registry["sites"]:
+            if s["status"] not in ("trial","trial_verified"):
+                continue
+            entry = copy.deepcopy(s["trial_entry"])
+            entry["key"] = s["upstream_key"]
+            if s.get("dependency_id") == "qist-python":
+                entry["api"] = "./" + PATHS["qist-python"]
+            if s["id"] == "guazi":
+                entry["ext"] = ext
+            sites.append(entry)
+        def meta(url):
+            if url == API + "git/ref/heads/master":
+                return "ok", {"object":{"sha":head}}
+            if url == RAW + head + "/jsm.json":
+                return "ok", {"sites":sites,"spider":"./jar/spider.jar;md5;"+md5}
+            return "ok", {"sha":blob,"size":len(data)}
+        before = copy.deepcopy((registry, policy, deps))
+        new, nd, outputs, result = plan(registry, policy, deps, meta, lambda url:("ok",data))
+        self.assertEqual(result["status"], "partial_hold")
+        self.assertIn("new ext origin requires review", result["blocked_sites"]["guazi"])
+        self.assertEqual(result["held_dependencies"], ["qist-spider"])
+        self.assertEqual((registry,policy,deps),before)
+        self.assertEqual(outputs["preview.json"]["spider"],build(registry,policy,deps)["preview.json"]["spider"])
+        self.assertEqual(len(outputs["preview.json"]["sites"]),len(build(registry,policy,deps)["preview.json"]["sites"]))
+        self.assertIn("hongguo",result["affected_sites"])
+        self.assertIn(head,next(x["api"] for x in outputs["preview.json"]["sites"] if x["key"] == "hongguo"))
+        self.assertNotIn("ext",next(x for x in outputs["preview.json"]["sites"] if x["key"] == "guazi"))
+        approved = copy.deepcopy(policy)
+        approved["maintenance"]["approved_ext_origins"] = {"guazi":ext["site"]}
+        new, nd, outputs, result = plan(registry, approved, deps, meta, lambda url:("ok",data))
+        self.assertEqual(result["status"],"updated")
+        self.assertEqual(next(x["ext"] for x in outputs["preview.json"]["sites"] if x["key"] == "guazi"),ext)
+        self.assertIn(head,outputs["preview.json"]["spider"])
+        self.assertEqual(result["blocked_sites"], {})
+
     def test_follow_upstream_pins_and_preserves_feedback(self):
         from follow_upstream import plan, RAW, API, PATHS
         registry, policy, deps = (read(p) for p in
@@ -323,7 +374,7 @@ class MaintenanceTests(unittest.TestCase):
             return "ok", {"sha":blob,"size":len(data)}
         new, nd, outputs, result = plan(registry, policy, deps, meta, lambda url:("ok",data))
         self.assertEqual(result["status"],"updated")
-        self.assertEqual(len(outputs["preview.json"]["sites"]),len(policy["maintenance"]["roster"]))
+        self.assertEqual(len(outputs["preview.json"]["sites"]),len(build(registry,policy,deps)["preview.json"]["sites"]))
         self.assertIn(head,outputs["preview.json"]["spider"])
         for old, current in zip(registry["sites"],new["sites"]):
             self.assertEqual(old["playback_feedback"],current["playback_feedback"])
