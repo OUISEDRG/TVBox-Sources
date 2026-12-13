@@ -210,7 +210,7 @@
   "dependency_integrity": {
     "qist-spider": {
       "status": "integrity_ok",
-      "sha256": "97af7f7636518214d402c2088c9146d3ef4571bbed94c276d97a6c10c47eee0a",
+      "sha256": "0bbbded6ca367b663dbccfda522d30bdba239dc61b6b6624c0c34653c5ac6108",
       "git_blob_match": true,
       "bytes": 1777940,
       "executed": false,
@@ -218,9 +218,9 @@
     },
     "qist-python": {
       "status": "integrity_ok",
-      "sha256": "4bef3a4295588f5e509017f82bf346f9700cdc7920ab4f52e6fb6fc00829958a",
+      "sha256": "4189578baf467e9e0129c50b0f023a4ab9b1c4e8cc941bdfc4b676763a48fa13",
       "git_blob_match": true,
-      "bytes": 459724,
+      "bytes": 460920,
       "executed": false,
       "security_review": "unverified"
     }
@@ -257,12 +257,6 @@
     "duboku": {
       "status": "unchanged",
       "changed_fields": []
-    },
-    "guazi": {
-      "status": "changed_upstream",
-      "changed_fields": [
-        "ext"
-      ]
     },
     "ikanbot": {
       "status": "unchanged",
@@ -363,12 +357,6 @@
       "playback_test": "not_performed",
       "last_date": "2026-12-13"
     },
-    "guazi": {
-      "status": "dependency_only",
-      "dependency_status": "integrity_ok",
-      "playback_test": "not_performed",
-      "last_date": "2026-12-13"
-    },
     "ikanbot": {
       "status": "dependency_only",
       "dependency_status": "integrity_ok",
@@ -429,56 +417,34 @@
     "status": "review_required",
     "issues": [
       {
-        "scope": "upstream_dependency_changes",
-        "id": "qist-spider",
-        "status": "changed_upstream"
-      },
-      {
-        "scope": "retained_upstream",
+        "scope": "manual_isolation",
         "id": "guazi",
-        "status": "changed_upstream"
+        "status": "review_required"
       }
     ],
-    "retained": 18,
+    "retained": 17,
     "last_run_on": "2026-12-13",
     "playback_test": "not_performed"
   },
   "health_checked_on": "2026-12-13",
   "upstream_dependency_changes": {
     "qist-spider": {
-      "status": "changed_upstream",
-      "sha256": "425f89d5e4950fc8ee2aa6fc3b43107c0a9c6cad841fe808b51018060f6337d3",
+      "status": "unchanged",
+      "sha256": "0bbbded6ca367b663dbccfda522d30bdba239dc61b6b6624c0c34653c5ac6108",
       "executed": false
     },
     "qist-python": {
       "status": "unchanged",
-      "sha256": "4bef3a4295588f5e509017f82bf346f9700cdc7920ab4f52e6fb6fc00829958a",
+      "sha256": "4189578baf467e9e0129c50b0f023a4ab9b1c4e8cc941bdfc4b676763a48fa13",
       "executed": false
     }
   },
   "upstream_sync": {
-    "status": "updated",
+    "status": "checked",
     "upstream_ref": "0fd9db4657b33e386092044c41c370777242698f",
     "blocked_sites": {},
     "held_dependencies": [],
-    "affected_sites": [
-      "tsukimi",
-      "xifan",
-      "hongguo",
-      "qimao",
-      "kanju",
-      "dongpian",
-      "duboku",
-      "ikanbot",
-      "hanquan",
-      "bashi",
-      "giri",
-      "huazi",
-      "hema",
-      "weiguan",
-      "haokan",
-      "yiqi"
-    ],
+    "affected_sites": [],
     "device_playback": "not_tested",
     "security_review": "unverified",
     "checked_on": "2026-12-13"
