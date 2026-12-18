@@ -6,9 +6,9 @@
   "upstream_audit": {
     "qist": {
       "status": "readable",
-      "site_count": 152,
+      "site_count": 153,
       "types": {
-        "3": 135,
+        "3": 136,
         "1": 16,
         "0": 1
       },
@@ -45,9 +45,9 @@
     },
     "fantaiying": {
       "status": "readable",
-      "site_count": 50,
+      "site_count": 49,
       "types": {
-        "3": 50
+        "3": 49
       },
       "global_spider": true,
       "admission": "blocked_pending_rights_and_security_review"
@@ -251,8 +251,7 @@
       "changed_fields": []
     },
     "dongpian": {
-      "status": "unchanged",
-      "changed_fields": []
+      "status": "missing_upstream"
     },
     "duboku": {
       "status": "unchanged",
@@ -417,6 +416,16 @@
     "status": "review_required",
     "issues": [
       {
+        "scope": "upstream_dependency_changes",
+        "id": "qist-spider",
+        "status": "changed_upstream"
+      },
+      {
+        "scope": "retained_upstream",
+        "id": "dongpian",
+        "status": "missing_upstream"
+      },
+      {
         "scope": "manual_isolation",
         "id": "guazi",
         "status": "review_required"
@@ -429,8 +438,8 @@
   "health_checked_on": "2026-12-18",
   "upstream_dependency_changes": {
     "qist-spider": {
-      "status": "unchanged",
-      "sha256": "2dfaa351ee5eea18370cbc4fc1e8aa749d9683b5ac12cc130b7776f13b669ca2",
+      "status": "changed_upstream",
+      "sha256": "c4299926b0fc8cbae263627529e2a43efa40a17720f74fb7732bcb4658217dce",
       "executed": false
     },
     "qist-python": {
@@ -440,13 +449,8 @@
     }
   },
   "upstream_sync": {
-    "status": "checked",
-    "upstream_ref": "67a86b833b43b6d29c9356e456e215648057ba0f",
-    "blocked_sites": {},
-    "held_dependencies": [],
-    "affected_sites": [],
-    "device_playback": "not_tested",
-    "security_review": "unverified",
+    "status": "held_last_config",
+    "reason": "upstream metadata unavailable",
     "checked_on": "2026-12-18"
   },
   "release_retest_required": [
