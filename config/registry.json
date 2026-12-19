@@ -174,7 +174,7 @@
       "upstream_key": "红果短剧",
       "upstream_ref": "f3718ef6811fc7fcf0ef4c12227618dbefebfcd8",
       "type": 3,
-      "api": "https://raw.githubusercontent.com/qist/tvbox/f2050458857914187c9c883f7f0c85abe5897b3a/py/%E7%BA%A2%E6%9E%9C%E7%9F%AD%E5%89%A7.py",
+      "api": "https://raw.githubusercontent.com/qist/tvbox/3ccf2b2c179c145f24799f35001d5fb5782ddf30/py/%E7%BA%A2%E6%9E%9C%E7%9F%AD%E5%89%A7.py",
       "dependency_id": "qist-python",
       "authorization_reviewed": false,
       "security_reviewed": false,
@@ -185,7 +185,7 @@
         "key": "hongguo",
         "name": "红果短剧",
         "type": 3,
-        "api": "https://raw.githubusercontent.com/qist/tvbox/f2050458857914187c9c883f7f0c85abe5897b3a/py/%E7%BA%A2%E6%9E%9C%E7%9F%AD%E5%89%A7.py",
+        "api": "https://raw.githubusercontent.com/qist/tvbox/3ccf2b2c179c145f24799f35001d5fb5782ddf30/py/%E7%BA%A2%E6%9E%9C%E7%9F%AD%E5%89%A7.py",
         "genre": "shortdrama"
       },
       "playback_feedback": {
@@ -198,7 +198,7 @@
         "short"
       ],
       "release_retest_required": true,
-      "release_ref": "f2050458857914187c9c883f7f0c85abe5897b3a"
+      "release_ref": "3ccf2b2c179c145f24799f35001d5fb5782ddf30"
     },
     {
       "id": "qimao",
