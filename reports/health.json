@@ -2,7 +2,7 @@
   "status": "frozen_roster_monitored",
   "sites": {},
   "note": "Metadata and integrity checks only; device playback feedback is separate.",
-  "upstream_audited_on": "2026-12-20",
+  "upstream_audited_on": "2026-12-21",
   "upstream_audit": {
     "qist": {
       "status": "readable",
@@ -300,15 +300,15 @@
     "liangzi": {
       "failure_days": 0,
       "history": {
-        "2026-12-14": "ok",
         "2026-12-15": "ok",
         "2026-12-16": "ok",
         "2026-12-17": "ok",
         "2026-12-18": "ok",
         "2026-12-19": "ok",
-        "2026-12-20": "ok"
+        "2026-12-20": "ok",
+        "2026-12-21": "ok"
       },
-      "last_date": "2026-12-20",
+      "last_date": "2026-12-21",
       "last_result": "ok",
       "playback_test": "not_performed",
       "recovery_days": 7,
@@ -320,97 +320,97 @@
       "status": "dependency_only",
       "dependency_status": "integrity_ok",
       "playback_test": "not_performed",
-      "last_date": "2026-12-20"
+      "last_date": "2026-12-21"
     },
     "xifan": {
       "status": "dependency_only",
       "dependency_status": "integrity_ok",
       "playback_test": "not_performed",
-      "last_date": "2026-12-20"
+      "last_date": "2026-12-21"
     },
     "hongguo": {
       "status": "dependency_only",
       "dependency_status": "integrity_ok",
       "playback_test": "not_performed",
-      "last_date": "2026-12-20"
+      "last_date": "2026-12-21"
     },
     "qimao": {
       "status": "dependency_only",
       "dependency_status": "integrity_ok",
       "playback_test": "not_performed",
-      "last_date": "2026-12-20"
+      "last_date": "2026-12-21"
     },
     "kanju": {
       "status": "dependency_only",
       "dependency_status": "integrity_ok",
       "playback_test": "not_performed",
-      "last_date": "2026-12-20"
+      "last_date": "2026-12-21"
     },
     "dongpian": {
       "status": "dependency_only",
       "dependency_status": "integrity_ok",
       "playback_test": "not_performed",
-      "last_date": "2026-12-20"
+      "last_date": "2026-12-21"
     },
     "duboku": {
       "status": "dependency_only",
       "dependency_status": "integrity_ok",
       "playback_test": "not_performed",
-      "last_date": "2026-12-20"
+      "last_date": "2026-12-21"
     },
     "ikanbot": {
       "status": "dependency_only",
       "dependency_status": "integrity_ok",
       "playback_test": "not_performed",
-      "last_date": "2026-12-20"
+      "last_date": "2026-12-21"
     },
     "hanquan": {
       "status": "dependency_only",
       "dependency_status": "integrity_ok",
       "playback_test": "not_performed",
-      "last_date": "2026-12-20"
+      "last_date": "2026-12-21"
     },
     "bashi": {
       "status": "dependency_only",
       "dependency_status": "integrity_ok",
       "playback_test": "not_performed",
-      "last_date": "2026-12-20"
+      "last_date": "2026-12-21"
     },
     "giri": {
       "status": "dependency_only",
       "dependency_status": "integrity_ok",
       "playback_test": "not_performed",
-      "last_date": "2026-12-20"
+      "last_date": "2026-12-21"
     },
     "huazi": {
       "status": "dependency_only",
       "dependency_status": "integrity_ok",
       "playback_test": "not_performed",
-      "last_date": "2026-12-20"
+      "last_date": "2026-12-21"
     },
     "hema": {
       "status": "dependency_only",
       "dependency_status": "integrity_ok",
       "playback_test": "not_performed",
-      "last_date": "2026-12-20"
+      "last_date": "2026-12-21"
     },
     "weiguan": {
       "status": "dependency_only",
       "dependency_status": "integrity_ok",
       "playback_test": "not_performed",
-      "last_date": "2026-12-20"
+      "last_date": "2026-12-21"
     },
     "haokan": {
       "status": "dependency_only",
       "dependency_status": "integrity_ok",
       "playback_test": "not_performed",
-      "last_date": "2026-12-20"
+      "last_date": "2026-12-21"
     },
     "yiqi": {
       "status": "dependency_only",
       "dependency_status": "integrity_ok",
       "playback_test": "not_performed",
-      "last_date": "2026-12-20"
+      "last_date": "2026-12-21"
     }
   },
   "maintenance": {
@@ -439,10 +439,10 @@
       }
     ],
     "retained": 17,
-    "last_run_on": "2026-12-20",
+    "last_run_on": "2026-12-21",
     "playback_test": "not_performed"
   },
-  "health_checked_on": "2026-12-20",
+  "health_checked_on": "2026-12-21",
   "upstream_dependency_changes": {
     "qist-spider": {
       "status": "changed_upstream",
@@ -479,12 +479,10 @@
     "held_dependencies": [
       "qist-spider"
     ],
-    "affected_sites": [
-      "hongguo"
-    ],
+    "affected_sites": [],
     "device_playback": "not_tested",
     "security_review": "unverified",
-    "checked_on": "2026-12-20"
+    "checked_on": "2026-12-21"
   },
   "release_retest_required": [
     "tsukimi",
