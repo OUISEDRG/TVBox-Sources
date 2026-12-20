@@ -227,8 +227,10 @@
   },
   "retained_upstream": {
     "liangzi": {
-      "status": "unchanged",
-      "changed_fields": []
+      "status": "changed_upstream",
+      "changed_fields": [
+        "api"
+      ]
     },
     "tsukimi": {
       "status": "unchanged",
@@ -422,6 +424,11 @@
       },
       {
         "scope": "retained_upstream",
+        "id": "liangzi",
+        "status": "changed_upstream"
+      },
+      {
+        "scope": "retained_upstream",
         "id": "dongpian",
         "status": "missing_upstream"
       },
@@ -439,7 +446,7 @@
   "upstream_dependency_changes": {
     "qist-spider": {
       "status": "changed_upstream",
-      "sha256": "8f35f0659950625b32ecc9b1257b28e528bdcd13e1a8152f99a809e86caaf5de",
+      "sha256": "034c7e5b926c081b9c6aedfd9c52bd49933e248da278b4595fac285f74af269b",
       "executed": false
     },
     "qist-python": {
@@ -450,8 +457,9 @@
   },
   "upstream_sync": {
     "status": "partial_hold",
-    "upstream_ref": "3ccf2b2c179c145f24799f35001d5fb5782ddf30",
+    "upstream_ref": "ce3399381af24986dc2048c5b7daeae8426599bb",
     "blocked_sites": {
+      "liangzi": "direct API host changed",
       "dongpian": "missing or duplicate retained upstream key",
       "tsukimi": "shared dependency held: qist-spider",
       "xifan": "shared dependency held: qist-spider",
