@@ -36,9 +36,9 @@
     },
     "wangerxiao": {
       "status": "readable",
-      "site_count": 97,
+      "site_count": 98,
       "types": {
-        "3": 97
+        "3": 98
       },
       "global_spider": true,
       "admission": "blocked_pending_rights_and_security_review"
@@ -446,7 +446,7 @@
   "upstream_dependency_changes": {
     "qist-spider": {
       "status": "changed_upstream",
-      "sha256": "034c7e5b926c081b9c6aedfd9c52bd49933e248da278b4595fac285f74af269b",
+      "sha256": "4c6b6f820cfd4f5afa366b8b1a151100502a92e47dd16031cc8ceecbb9304845",
       "executed": false
     },
     "qist-python": {
@@ -457,7 +457,7 @@
   },
   "upstream_sync": {
     "status": "partial_hold",
-    "upstream_ref": "ce3399381af24986dc2048c5b7daeae8426599bb",
+    "upstream_ref": "7014bb85185101c0c14433e2b8fe2bb04aecbd11",
     "blocked_sites": {
       "liangzi": "direct API host changed",
       "dongpian": "missing or duplicate retained upstream key",
@@ -479,7 +479,9 @@
     "held_dependencies": [
       "qist-spider"
     ],
-    "affected_sites": [],
+    "affected_sites": [
+      "hongguo"
+    ],
     "device_playback": "not_tested",
     "security_review": "unverified",
     "checked_on": "2026-12-21"
