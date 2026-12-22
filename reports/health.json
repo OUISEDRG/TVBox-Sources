@@ -210,9 +210,9 @@
   "dependency_integrity": {
     "qist-spider": {
       "status": "integrity_ok",
-      "sha256": "2dfaa351ee5eea18370cbc4fc1e8aa749d9683b5ac12cc130b7776f13b669ca2",
+      "sha256": "4c6b6f820cfd4f5afa366b8b1a151100502a92e47dd16031cc8ceecbb9304845",
       "git_blob_match": true,
-      "bytes": 1777940,
+      "bytes": 1765652,
       "executed": false,
       "security_review": "unverified"
     },
@@ -409,11 +409,6 @@
     "status": "review_required",
     "issues": [
       {
-        "scope": "upstream_dependency_changes",
-        "id": "qist-spider",
-        "status": "changed_upstream"
-      },
-      {
         "scope": "retained_upstream",
         "id": "liangzi",
         "status": "changed_upstream"
@@ -436,7 +431,7 @@
   "health_checked_on": "2026-12-22",
   "upstream_dependency_changes": {
     "qist-spider": {
-      "status": "changed_upstream",
+      "status": "unchanged",
       "sha256": "4c6b6f820cfd4f5afa366b8b1a151100502a92e47dd16031cc8ceecbb9304845",
       "executed": false
     },
@@ -447,8 +442,30 @@
     }
   },
   "upstream_sync": {
-    "status": "held_last_config",
-    "reason": "upstream metadata unavailable",
+    "status": "partial_hold",
+    "upstream_ref": "7014bb85185101c0c14433e2b8fe2bb04aecbd11",
+    "blocked_sites": {
+      "liangzi": "direct API host changed"
+    },
+    "held_dependencies": [],
+    "affected_sites": [
+      "tsukimi",
+      "xifan",
+      "qimao",
+      "kanju",
+      "duboku",
+      "ikanbot",
+      "hanquan",
+      "bashi",
+      "giri",
+      "huazi",
+      "hema",
+      "weiguan",
+      "haokan",
+      "yiqi"
+    ],
+    "device_playback": "not_tested",
+    "security_review": "unverified",
     "checked_on": "2026-12-22"
   },
   "release_retest_required": [

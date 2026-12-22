@@ -128,7 +128,7 @@
         "anime"
       ],
       "release_retest_required": true,
-      "release_ref": "67a86b833b43b6d29c9356e456e215648057ba0f"
+      "release_ref": "7014bb85185101c0c14433e2b8fe2bb04aecbd11"
     },
     {
       "id": "xifan",
@@ -161,7 +161,7 @@
         "upstream_ref": "f3718ef6811fc7fcf0ef4c12227618dbefebfcd8"
       },
       "release_retest_required": true,
-      "release_ref": "67a86b833b43b6d29c9356e456e215648057ba0f"
+      "release_ref": "7014bb85185101c0c14433e2b8fe2bb04aecbd11"
     },
     {
       "id": "hongguo",
@@ -232,7 +232,7 @@
         "upstream_ref": "f3718ef6811fc7fcf0ef4c12227618dbefebfcd8"
       },
       "release_retest_required": true,
-      "release_ref": "67a86b833b43b6d29c9356e456e215648057ba0f"
+      "release_ref": "7014bb85185101c0c14433e2b8fe2bb04aecbd11"
     },
     {
       "id": "kanju",
@@ -269,7 +269,7 @@
         "series"
       ],
       "release_retest_required": true,
-      "release_ref": "67a86b833b43b6d29c9356e456e215648057ba0f"
+      "release_ref": "7014bb85185101c0c14433e2b8fe2bb04aecbd11"
     },
     {
       "id": "dongpian",
@@ -381,7 +381,7 @@
         "upstream_ref": "f3718ef6811fc7fcf0ef4c12227618dbefebfcd8"
       },
       "release_retest_required": true,
-      "release_ref": "67a86b833b43b6d29c9356e456e215648057ba0f"
+      "release_ref": "7014bb85185101c0c14433e2b8fe2bb04aecbd11"
     },
     {
       "id": "guazi",
@@ -461,7 +461,7 @@
         "upstream_ref": "f3718ef6811fc7fcf0ef4c12227618dbefebfcd8"
       },
       "release_retest_required": true,
-      "release_ref": "67a86b833b43b6d29c9356e456e215648057ba0f"
+      "release_ref": "7014bb85185101c0c14433e2b8fe2bb04aecbd11"
     },
     {
       "id": "hanquan",
@@ -497,7 +497,7 @@
         "upstream_ref": "f3718ef6811fc7fcf0ef4c12227618dbefebfcd8"
       },
       "release_retest_required": true,
-      "release_ref": "67a86b833b43b6d29c9356e456e215648057ba0f"
+      "release_ref": "7014bb85185101c0c14433e2b8fe2bb04aecbd11"
     },
     {
       "id": "web1905",
@@ -567,7 +567,7 @@
         "upstream_ref": "f3718ef6811fc7fcf0ef4c12227618dbefebfcd8"
       },
       "release_retest_required": true,
-      "release_ref": "67a86b833b43b6d29c9356e456e215648057ba0f"
+      "release_ref": "7014bb85185101c0c14433e2b8fe2bb04aecbd11"
     },
     {
       "id": "giri",
@@ -600,7 +600,7 @@
         "upstream_ref": "f3718ef6811fc7fcf0ef4c12227618dbefebfcd8"
       },
       "release_retest_required": true,
-      "release_ref": "67a86b833b43b6d29c9356e456e215648057ba0f"
+      "release_ref": "7014bb85185101c0c14433e2b8fe2bb04aecbd11"
     },
     {
       "id": "huazi",
@@ -633,7 +633,7 @@
         "upstream_ref": "f3718ef6811fc7fcf0ef4c12227618dbefebfcd8"
       },
       "release_retest_required": true,
-      "release_ref": "67a86b833b43b6d29c9356e456e215648057ba0f"
+      "release_ref": "7014bb85185101c0c14433e2b8fe2bb04aecbd11"
     },
     {
       "id": "hema",
@@ -667,7 +667,7 @@
         "upstream_ref": "f3718ef6811fc7fcf0ef4c12227618dbefebfcd8"
       },
       "release_retest_required": true,
-      "release_ref": "67a86b833b43b6d29c9356e456e215648057ba0f"
+      "release_ref": "7014bb85185101c0c14433e2b8fe2bb04aecbd11"
     },
     {
       "id": "weiguan",
@@ -701,7 +701,7 @@
         "upstream_ref": "f3718ef6811fc7fcf0ef4c12227618dbefebfcd8"
       },
       "release_retest_required": true,
-      "release_ref": "67a86b833b43b6d29c9356e456e215648057ba0f"
+      "release_ref": "7014bb85185101c0c14433e2b8fe2bb04aecbd11"
     },
     {
       "id": "haokan",
@@ -735,7 +735,7 @@
         "upstream_ref": "f3718ef6811fc7fcf0ef4c12227618dbefebfcd8"
       },
       "release_retest_required": true,
-      "release_ref": "67a86b833b43b6d29c9356e456e215648057ba0f"
+      "release_ref": "7014bb85185101c0c14433e2b8fe2bb04aecbd11"
     },
     {
       "id": "yiqi",
@@ -772,7 +772,7 @@
         "upstream_ref": "f3718ef6811fc7fcf0ef4c12227618dbefebfcd8"
       },
       "release_retest_required": true,
-      "release_ref": "67a86b833b43b6d29c9356e456e215648057ba0f"
+      "release_ref": "7014bb85185101c0c14433e2b8fe2bb04aecbd11"
     },
     {
       "id": "changzhang",

@@ -3,15 +3,15 @@
   "trial_dependencies": [
     {
       "id": "qist-spider",
-      "url": "https://raw.githubusercontent.com/qist/tvbox/67a86b833b43b6d29c9356e456e215648057ba0f/jar/spider.jar;md5;bdad398303a38c5ae0715baf490fa484",
-      "git_blob": "ce33d9236afda42035cd0aa73671cac7ee8c5773",
-      "sha256": "2dfaa351ee5eea18370cbc4fc1e8aa749d9683b5ac12cc130b7776f13b669ca2",
+      "url": "https://raw.githubusercontent.com/qist/tvbox/7014bb85185101c0c14433e2b8fe2bb04aecbd11/jar/spider.jar;md5;203eca880ed0453827e4bd1c3d0e8635",
+      "git_blob": "10ae873fe6a0ab43f7bb2d83a41a7caafddb4b46",
+      "sha256": "4c6b6f820cfd4f5afa366b8b1a151100502a92e47dd16031cc8ceecbb9304845",
       "review": "unverified",
-      "upstream_md5": "bdad398303a38c5ae0715baf490fa484",
-      "size": 1777940,
+      "upstream_md5": "203eca880ed0453827e4bd1c3d0e8635",
+      "size": 1765652,
       "integrity_baseline": {
         "source": "pinned_upstream_git_blob",
-        "verified_on": "2026-12-17"
+        "verified_on": "2026-12-22"
       }
     },
     {
