@@ -6,9 +6,9 @@
   "upstream_audit": {
     "qist": {
       "status": "readable",
-      "site_count": 153,
+      "site_count": 152,
       "types": {
-        "3": 136,
+        "3": 135,
         "1": 16,
         "0": 1
       },
@@ -210,7 +210,7 @@
   "dependency_integrity": {
     "qist-spider": {
       "status": "integrity_ok",
-      "sha256": "4c6b6f820cfd4f5afa366b8b1a151100502a92e47dd16031cc8ceecbb9304845",
+      "sha256": "b417ae18ccd589cbe16fe8903adae808a4b6aaaab8dea25aa0acbc91b6578107",
       "git_blob_match": true,
       "bytes": 1765652,
       "executed": false,
@@ -432,7 +432,7 @@
   "upstream_dependency_changes": {
     "qist-spider": {
       "status": "unchanged",
-      "sha256": "4c6b6f820cfd4f5afa366b8b1a151100502a92e47dd16031cc8ceecbb9304845",
+      "sha256": "b417ae18ccd589cbe16fe8903adae808a4b6aaaab8dea25aa0acbc91b6578107",
       "executed": false
     },
     "qist-python": {
@@ -443,7 +443,7 @@
   },
   "upstream_sync": {
     "status": "partial_hold",
-    "upstream_ref": "7014bb85185101c0c14433e2b8fe2bb04aecbd11",
+    "upstream_ref": "30a440beb28b6347e878adf0bc875eab1d5b94ab",
     "blocked_sites": {
       "liangzi": "direct API host changed"
     },
@@ -451,6 +451,7 @@
     "affected_sites": [
       "tsukimi",
       "xifan",
+      "hongguo",
       "qimao",
       "kanju",
       "duboku",
