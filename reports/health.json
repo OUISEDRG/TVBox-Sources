@@ -252,9 +252,6 @@
       "status": "unchanged",
       "changed_fields": []
     },
-    "dongpian": {
-      "status": "missing_upstream"
-    },
     "duboku": {
       "status": "unchanged",
       "changed_fields": []
@@ -346,12 +343,6 @@
       "playback_test": "not_performed",
       "last_date": "2026-12-22"
     },
-    "dongpian": {
-      "status": "dependency_only",
-      "dependency_status": "integrity_ok",
-      "playback_test": "not_performed",
-      "last_date": "2026-12-22"
-    },
     "duboku": {
       "status": "dependency_only",
       "dependency_status": "integrity_ok",
@@ -428,9 +419,9 @@
         "status": "changed_upstream"
       },
       {
-        "scope": "retained_upstream",
+        "scope": "manual_isolation",
         "id": "dongpian",
-        "status": "missing_upstream"
+        "status": "review_required"
       },
       {
         "scope": "manual_isolation",
@@ -438,7 +429,7 @@
         "status": "review_required"
       }
     ],
-    "retained": 17,
+    "retained": 16,
     "last_run_on": "2026-12-22",
     "playback_test": "not_performed"
   },
