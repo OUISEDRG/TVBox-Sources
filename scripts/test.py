@@ -384,5 +384,151 @@ class MaintenanceTests(unittest.TestCase):
                 self.assertTrue(current["release_retest_required"])
                 self.assertEqual(current["release_ref"],head)
 
+    def test_fetch_bytes_token_scoped_to_api_github(self):
+        import os, socket, http.client
+        from unittest import mock
+        from health import fetch_bytes
+
+        seen_headers = []
+        class FakeResp:
+            status = 200
+            def read(self, n):
+                return b"{}"
+        class FakeConn:
+            def __init__(self, *args, **kwargs):
+                self._create_connection = None
+            def request(self, method, path, headers=None):
+                seen_headers.append(dict(headers or {}))
+            def getresponse(self):
+                return FakeResp()
+            def close(self):
+                pass
+
+        addr = [(socket.AF_INET, socket.SOCK_STREAM, 6, "", ("1.1.1.1", 443))]
+        with mock.patch.dict(os.environ, {"GH_TOKEN": "secret-test-token"}, clear=False):
+            os.environ.pop("GITHUB_TOKEN", None)
+            with mock.patch("socket.getaddrinfo", return_value=addr), \
+                 mock.patch.object(http.client, "HTTPSConnection", FakeConn):
+                state1, data1 = fetch_bytes("https://api.github.com/repos/qist/tvbox/git/ref/heads/master")
+                state2, data2 = fetch_bytes("https://raw.githubusercontent.com/qist/tvbox/master/jsm.json")
+        self.assertEqual((state1, data1), ("ok", b"{}"))
+        self.assertEqual((state2, data2), ("ok", b"{}"))
+        self.assertEqual(seen_headers[0].get("Authorization"), "Bearer secret-test-token")
+        self.assertNotIn("Authorization", seen_headers[1])
+
+    def test_fetch_bytes_rejects_nonpublic_ips(self):
+        import socket
+        from unittest import mock
+        from health import fetch_bytes
+
+        for ip in ("127.0.0.1", "169.254.169.254", "10.0.0.1", "198.18.0.150"):
+            addr = [(socket.AF_INET, socket.SOCK_STREAM, 6, "", (ip, 443))]
+            with self.subTest(ip=ip), mock.patch("socket.getaddrinfo", return_value=addr):
+                with self.assertRaisesRegex(ValueError, "nonpublic address"):
+                    fetch_bytes("https://api.github.com/repos/qist/tvbox/git/ref/heads/master")
+
+    def test_fetch_bytes_falls_back_across_vetted_ips(self):
+        import socket, http.client
+        from unittest import mock
+        from health import fetch_bytes
+
+        attempted_ips = []
+        class FakeResp:
+            status = 200
+            def read(self, n):
+                return b"{}"
+        class FakeConn:
+            def __init__(self, host, port=443, **kwargs):
+                self.host = host
+                self._create_connection = None
+            def request(self, method, path, headers=None):
+                self._create_connection((self.host, 443), 12, None)
+            def getresponse(self):
+                return FakeResp()
+            def close(self):
+                pass
+
+        def fake_create_connection(address, timeout=None, source_address=None):
+            attempted_ips.append(address[0])
+            if len(attempted_ips) == 1:
+                raise OSError("reset")
+            return object()
+
+        addrs = [
+            (socket.AF_INET, socket.SOCK_STREAM, 6, "", ("1.1.1.1", 443)),
+            (socket.AF_INET, socket.SOCK_STREAM, 6, "", ("8.8.8.8", 443)),
+        ]
+        with mock.patch("socket.getaddrinfo", return_value=addrs), \
+             mock.patch("socket.create_connection", side_effect=fake_create_connection), \
+             mock.patch.object(http.client, "HTTPSConnection", FakeConn):
+            state, data = fetch_bytes("https://raw.githubusercontent.com/qist/tvbox/master/jsm.json")
+        self.assertEqual((state, data), ("ok", b"{}"))
+        self.assertEqual(attempted_ips, ["1.1.1.1", "8.8.8.8"])
+
+    def test_follow_upstream_missing_key_holds_and_isolated_unblocks(self):
+        from follow_upstream import plan, RAW, API, PATHS
+        registry, policy, deps = (read(p) for p in
+            ("config/registry.json", "config/policy.json", "config/dependencies.json"))
+        head = "b" * 40
+        data = b"new dependency fixture 2"
+        md5 = hashlib.md5(data, usedforsecurity=False).hexdigest()
+        blob = hashlib.sha1(("blob " + str(len(data)) + "\0").encode() + data).hexdigest()
+
+        def build_upstream_sites(reg):
+            sites = []
+            for s in reg["sites"]:
+                if s["status"] not in ("trial", "trial_verified"):
+                    continue
+                if s["upstream_key"] == "懂片":
+                    continue
+                entry = copy.deepcopy(s["trial_entry"])
+                entry["key"] = s["upstream_key"]
+                if s.get("dependency_id") == "qist-python":
+                    entry["api"] = "./" + PATHS["qist-python"]
+                sites.append(entry)
+            return sites
+
+        def make_meta(sites):
+            def meta(url):
+                if url == API + "git/ref/heads/master":
+                    return "ok", {"object": {"sha": head}}
+                if url == RAW + head + "/jsm.json":
+                    return "ok", {"sites": sites, "spider": "./jar/spider.jar;md5;" + md5}
+                return "ok", {"sha": blob, "size": len(data)}
+            return meta
+
+        # Case 1: dongpian is trial_verified and upstream omits 懂片 -> partial_hold on qist-spider
+        reg_with_dongpian = copy.deepcopy(registry)
+        for s in reg_with_dongpian["sites"]:
+            if s["id"] == "dongpian":
+                s["status"] = "trial_verified"
+                s["playback_verified"] = True
+                for k in ("health_managed", "reenable_requires_user_retest", "isolation_reason", "isolation_observation"):
+                    s.pop(k, None)
+        _, _, _, res_held = plan(reg_with_dongpian, policy, deps, make_meta(build_upstream_sites(reg_with_dongpian)), lambda url: ("ok", data))
+        self.assertEqual(res_held["status"], "partial_hold")
+        self.assertEqual(res_held["held_dependencies"], ["qist-spider"])
+        self.assertIn("dongpian", res_held["blocked_sites"])
+
+        # Case 2: real registry has dongpian isolated -> remaining qist-spider sites update cleanly
+        _, _, outputs_ok, res_ok = plan(registry, policy, deps, make_meta(build_upstream_sites(registry)), lambda url: ("ok", data))
+        self.assertEqual(res_ok["status"], "updated")
+        self.assertEqual(res_ok["held_dependencies"], [])
+        self.assertEqual(res_ok["blocked_sites"], {})
+        self.assertIn(head, outputs_ok["preview.json"]["spider"])
+
+    def test_maintenance_snapshot_surfaces_manual_isolation_reasons(self):
+        registry, policy, deps, upstreams, old = (read(p) for p in
+            ("config/registry.json", "config/policy.json", "config/dependencies.json", "config/upstreams.json", "reports/health.json"))
+        snap = maintenance_snapshot(
+            registry, policy, deps, upstreams, old, mode="health",
+            dep_getter=lambda url: ("unknown", None),
+            json_getter=lambda url: ("unknown", None),
+        )
+        manual_ids = {i["id"] for i in snap["maintenance"]["issues"] if i["scope"] == "manual_isolation"}
+        self.assertIn("guazi", manual_ids)
+        self.assertIn("dongpian", manual_ids)
+        self.assertNotIn("changzhang", manual_ids)
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

@@ -3,10 +3,13 @@ External bytes are checked, never executed. No formal promotion or auto-admissio
 """
 import copy
 import hashlib
+import json
 import re
+import tempfile
+from pathlib import Path
 from urllib.parse import quote, urlsplit
-from sync import build, read, validate_trial_ext
-from health import fetch_bytes, fetch_json, safe_fetch, frozen_guard, save, day, check_dependencies
+from sync import build, read, validate_trial_ext, ROOT
+from health import fetch_bytes, fetch_json, safe_fetch, frozen_guard, save, day
 
 API = "https://api.github.com/repos/qist/tvbox/"
 RAW = "https://raw.githubusercontent.com/qist/tvbox/"
@@ -150,11 +153,20 @@ def main():
         print("Upstream update held; previous configuration retained")
         return
     if new != registry or nd != deps:
-        save("config/registry.json", new)
-        save("config/dependencies.json", nd)
+        to_write = {
+            "config/registry.json": new,
+            "config/dependencies.json": nd,
+        }
         for path, obj in outputs.items():
             if obj != read(path):
-                save(path, obj)
+                to_write[path] = obj
+        with tempfile.TemporaryDirectory(dir=ROOT) as stage:
+            for path, data in to_write.items():
+                target = Path(stage) / path
+                target.parent.mkdir(parents=True, exist_ok=True)
+                target.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+            for path in to_write:
+                (Path(stage) / path).replace(ROOT / path)
     result["checked_on"] = day()
     report["upstream_sync"] = result
     report["release_retest_required"] = [s["id"] for s in new["sites"] if s.get("release_retest_required")]

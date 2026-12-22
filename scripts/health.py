@@ -7,9 +7,9 @@ import hashlib
 import re
 import ipaddress
 import json
+import os
 import socket
 import ssl
-from pathlib import Path
 from urllib.parse import urlsplit, urlencode
 from sync import read, build, ROOT, https_url
 
@@ -29,24 +29,40 @@ def fetch_bytes(url, limit=MAX_BYTES):
     ips = sorted({a[4][0] for a in addresses})
     if not ips or not all(ipaddress.ip_address(ip).is_global for ip in ips):
         raise ValueError("nonpublic address")
-    conn = http.client.HTTPSConnection(u.hostname, 443, timeout=12, context=ssl.create_default_context())
-    def connect_pinned(address, timeout=None, source_address=None):
-        return socket.create_connection((ips[0], 443), timeout, source_address)
-    conn._create_connection = connect_pinned
-    try:
-        conn.request("GET", (u.path or "/") + ("?" + u.query if u.query else ""),
-                     headers={"Accept": "application/json,text/plain", "User-Agent": "TVBox-Sources-health/1.0", "Accept-Encoding": "identity"})
-        r = conn.getresponse()
-        if r.status in (401, 403, 429) or 300 <= r.status < 400:
-            return "unknown", None
-        if r.status != 200:
-            return ("fail" if r.status in (404, 410, 500, 502, 503, 504) else "unknown"), None
-        data = r.read(limit + 1)
-        if len(data) > limit:
-            return "unknown", None
-        return "ok", data
-    finally:
-        conn.close()
+    headers = {
+        "Accept": "application/json,text/plain",
+        "User-Agent": "TVBox-Sources-health/1.0",
+        "Accept-Encoding": "identity",
+    }
+    if u.hostname == "api.github.com":
+        token = (os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN") or "").strip()
+        if token:
+            headers["Authorization"] = f"Bearer {token}"
+    last_err = None
+    for target_ip in ips[:3]:
+        conn = http.client.HTTPSConnection(u.hostname, 443, timeout=12, context=ssl.create_default_context())
+        def connect_pinned(address, timeout=None, source_address=None, _ip=target_ip):
+            return socket.create_connection((_ip, 443), timeout, source_address)
+        conn._create_connection = connect_pinned
+        try:
+            conn.request("GET", (u.path or "/") + ("?" + u.query if u.query else ""), headers=headers)
+            r = conn.getresponse()
+            if r.status in (401, 403, 429) or 300 <= r.status < 400:
+                return "unknown", None
+            if r.status != 200:
+                return ("fail" if r.status in (404, 410, 500, 502, 503, 504) else "unknown"), None
+            data = r.read(limit + 1)
+            if len(data) > limit:
+                return "unknown", None
+            return "ok", data
+        except OSError as exc:
+            last_err = exc
+            continue
+        finally:
+            conn.close()
+    if last_err is not None:
+        raise last_err
+    return "unknown", None
 
 def fetch_json(url):
     state, data = fetch_bytes(url)
@@ -344,8 +360,12 @@ def maintenance_snapshot(registry, policy, deps, upstreams, old, mode="full",
             if status not in ("integrity_ok","unchanged","ok","dependency_only") or rec.get("dependency_status","integrity_ok") != "integrity_ok":
                 issues.append({"scope":field,"id":sid,"status":status})
     for s in registry["sites"]:
-        if s.get("isolation_reason") == "homepage_unavailable_and_new_ext_origin_review":
-            issues.append({"scope":"manual_isolation","id":s["id"],"status":"review_required"})
+        if (
+            s.get("status") == "isolated"
+            and s.get("isolation_reason")
+            and s.get("isolation_reason") != "user_reported_playback_failure"
+        ):
+            issues.append({"scope": "manual_isolation", "id": s["id"], "status": "review_required"})
     snapshot["status"] = "frozen_roster_monitored"
     snapshot["note"] = "Metadata and integrity checks only; device playback feedback is separate."
     snapshot["release_retest_required"] = [s["id"] for s in registry["sites"] if s.get("release_retest_required")]

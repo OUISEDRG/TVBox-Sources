@@ -278,7 +278,7 @@
         "series",
         "movies"
       ],
-      "status": "trial_verified",
+      "status": "isolated",
       "upstream": "qist/tvbox",
       "upstream_key": "懂片",
       "upstream_ref": "f3718ef6811fc7fcf0ef4c12227618dbefebfcd8",
@@ -289,7 +289,16 @@
       "security_reviewed": false,
       "compatibility_reviewed": false,
       "approved": false,
-      "playback_verified": true,
+      "playback_verified": false,
+      "health_managed": false,
+      "reenable_requires_user_retest": true,
+      "isolation_reason": "missing_upstream_entry",
+      "isolation_observation": {
+        "date": "2026-12-22",
+        "source": "upstream_sync_check",
+        "result": "missing_upstream_key",
+        "playback_test": "not_performed"
+      },
       "trial_entry": {
         "key": "dongpian",
         "name": "懂片",
