@@ -549,6 +549,7 @@ class MaintenanceTests(unittest.TestCase):
             if s["id"] == "dongpian":
                 s["status"] = "trial_verified"
                 s["playback_verified"] = True
+                s["release_ref"] = next(d["url"].split("/")[5] for d in deps["trial_dependencies"] if d["id"] == "qist-spider")
                 for k in ("health_managed", "reenable_requires_user_retest", "isolation_reason", "isolation_observation"):
                     s.pop(k, None)
         _, _, _, res_held = plan(reg_with_dongpian, policy, deps, make_meta(build_upstream_sites(reg_with_dongpian)), lambda url: ("ok", data))
