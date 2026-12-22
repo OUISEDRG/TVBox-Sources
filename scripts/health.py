@@ -10,6 +10,7 @@ import json
 import os
 import socket
 import ssl
+import sys
 from urllib.parse import urlsplit, urlencode
 from sync import read, build, ROOT, https_url
 
@@ -29,37 +30,48 @@ def fetch_bytes(url, limit=MAX_BYTES):
     ips = sorted({a[4][0] for a in addresses})
     if not ips or not all(ipaddress.ip_address(ip).is_global for ip in ips):
         raise ValueError("nonpublic address")
-    headers = {
-        "Accept": "application/json,text/plain",
+    is_gh_api = u.hostname == "api.github.com"
+    base_headers = {
+        "Accept": "application/vnd.github+json" if is_gh_api else "application/json,text/plain",
         "User-Agent": "TVBox-Sources-health/1.0",
         "Accept-Encoding": "identity",
     }
-    if u.hostname == "api.github.com":
-        token = (os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN") or "").strip()
-        if token:
-            headers["Authorization"] = f"Bearer {token}"
+    token = (os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN") or "").strip() if is_gh_api else ""
+    header_attempts = []
+    if token:
+        header_attempts.append((True, {**base_headers, "Authorization": f"Bearer {token}"}))
+    header_attempts.append((False, base_headers))
+
+    req_path = (u.path or "/") + ("?" + u.query if u.query else "")
     last_err = None
     for target_ip in ips[:3]:
-        conn = http.client.HTTPSConnection(u.hostname, 443, timeout=12, context=ssl.create_default_context())
-        def connect_pinned(address, timeout=None, source_address=None, _ip=target_ip):
-            return socket.create_connection((_ip, 443), timeout, source_address)
-        conn._create_connection = connect_pinned
-        try:
-            conn.request("GET", (u.path or "/") + ("?" + u.query if u.query else ""), headers=headers)
-            r = conn.getresponse()
-            if r.status in (401, 403, 429) or 300 <= r.status < 400:
-                return "unknown", None
-            if r.status != 200:
+        for used_auth, req_headers in header_attempts:
+            conn = http.client.HTTPSConnection(u.hostname, 443, timeout=12, context=ssl.create_default_context())
+            def connect_pinned(address, timeout=None, source_address=None, _ip=target_ip):
+                return socket.create_connection((_ip, 443), timeout, source_address)
+            conn._create_connection = connect_pinned
+            try:
+                conn.request("GET", req_path, headers=req_headers)
+                r = conn.getresponse()
+                if r.status == 200:
+                    data = r.read(limit + 1)
+                    if len(data) > limit:
+                        return "unknown", None
+                    return "ok", data
+                remaining = r.getheader("X-RateLimit-Remaining")
+                if is_gh_api and used_auth and r.status in (401, 403):
+                    print(f"[health] api.github.com status={r.status} auth=True remaining={remaining} retrying=anon", file=sys.stderr)
+                    continue
+                if is_gh_api:
+                    print(f"[health] api.github.com status={r.status} auth={used_auth} remaining={remaining}", file=sys.stderr)
+                if r.status in (401, 403, 429) or 300 <= r.status < 400:
+                    return "unknown", None
                 return ("fail" if r.status in (404, 410, 500, 502, 503, 504) else "unknown"), None
-            data = r.read(limit + 1)
-            if len(data) > limit:
-                return "unknown", None
-            return "ok", data
-        except OSError as exc:
-            last_err = exc
-            continue
-        finally:
-            conn.close()
+            except OSError as exc:
+                last_err = exc
+                break
+            finally:
+                conn.close()
     if last_err is not None:
         raise last_err
     return "unknown", None

@@ -394,6 +394,8 @@ class MaintenanceTests(unittest.TestCase):
             status = 200
             def read(self, n):
                 return b"{}"
+            def getheader(self, name, default=None):
+                return default
         class FakeConn:
             def __init__(self, *args, **kwargs):
                 self._create_connection = None
@@ -414,6 +416,50 @@ class MaintenanceTests(unittest.TestCase):
         self.assertEqual((state1, data1), ("ok", b"{}"))
         self.assertEqual((state2, data2), ("ok", b"{}"))
         self.assertEqual(seen_headers[0].get("Authorization"), "Bearer secret-test-token")
+        self.assertEqual(seen_headers[0].get("Accept"), "application/vnd.github+json")
+        self.assertNotIn("Authorization", seen_headers[1])
+        self.assertEqual(seen_headers[1].get("Accept"), "application/json,text/plain")
+
+    def test_fetch_bytes_api_github_falls_back_to_anonymous_on_403(self):
+        import os, socket, http.client
+        from unittest import mock
+        from health import fetch_bytes
+
+        seen_headers = []
+        responses = [
+            (403, b'{"message":"Forbidden"}'),
+            (200, b'{"ok":true}'),
+        ]
+        class FakeResp:
+            def __init__(self, status, body):
+                self.status = status
+                self._body = body
+            def read(self, n):
+                return self._body
+            def getheader(self, name, default=None):
+                return "59" if name == "X-RateLimit-Remaining" else default
+        class FakeConn:
+            def __init__(self, *args, **kwargs):
+                self._create_connection = None
+                self._resp = None
+            def request(self, method, path, headers=None):
+                seen_headers.append(dict(headers or {}))
+                status, body = responses[len(seen_headers) - 1]
+                self._resp = FakeResp(status, body)
+            def getresponse(self):
+                return self._resp
+            def close(self):
+                pass
+
+        addr = [(socket.AF_INET, socket.SOCK_STREAM, 6, "", ("1.1.1.1", 443))]
+        with mock.patch.dict(os.environ, {"GH_TOKEN": "repo-scoped-token"}, clear=False):
+            os.environ.pop("GITHUB_TOKEN", None)
+            with mock.patch("socket.getaddrinfo", return_value=addr), \
+                 mock.patch.object(http.client, "HTTPSConnection", FakeConn):
+                state, data = fetch_bytes("https://api.github.com/repos/qist/tvbox/git/ref/heads/master")
+        self.assertEqual((state, data), ("ok", b'{"ok":true}'))
+        self.assertEqual(len(seen_headers), 2)
+        self.assertEqual(seen_headers[0].get("Authorization"), "Bearer repo-scoped-token")
         self.assertNotIn("Authorization", seen_headers[1])
 
     def test_fetch_bytes_rejects_nonpublic_ips(self):
