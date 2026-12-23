@@ -210,9 +210,9 @@
   "dependency_integrity": {
     "qist-spider": {
       "status": "integrity_ok",
-      "sha256": "b417ae18ccd589cbe16fe8903adae808a4b6aaaab8dea25aa0acbc91b6578107",
+      "sha256": "75188292f817fc41a6de95b7c96724c8d31a761028cc6afdc9bda295c1fed23e",
       "git_blob_match": true,
-      "bytes": 1765652,
+      "bytes": 1769748,
       "executed": false,
       "security_review": "unverified"
     },
@@ -432,7 +432,7 @@
   "upstream_dependency_changes": {
     "qist-spider": {
       "status": "unchanged",
-      "sha256": "b417ae18ccd589cbe16fe8903adae808a4b6aaaab8dea25aa0acbc91b6578107",
+      "sha256": "75188292f817fc41a6de95b7c96724c8d31a761028cc6afdc9bda295c1fed23e",
       "executed": false
     },
     "qist-python": {
@@ -443,12 +443,28 @@
   },
   "upstream_sync": {
     "status": "partial_hold",
-    "upstream_ref": "30a440beb28b6347e878adf0bc875eab1d5b94ab",
+    "upstream_ref": "a60221bf2437f091d95d51dea86faaa4e4b3d72c",
     "blocked_sites": {
       "liangzi": "direct API host changed"
     },
     "held_dependencies": [],
-    "affected_sites": [],
+    "affected_sites": [
+      "tsukimi",
+      "xifan",
+      "hongguo",
+      "qimao",
+      "kanju",
+      "duboku",
+      "ikanbot",
+      "hanquan",
+      "bashi",
+      "giri",
+      "huazi",
+      "hema",
+      "weiguan",
+      "haokan",
+      "yiqi"
+    ],
     "device_playback": "not_tested",
     "security_review": "unverified",
     "checked_on": "2026-12-23"
