@@ -6,9 +6,9 @@
   "upstream_audit": {
     "qist": {
       "status": "readable",
-      "site_count": 152,
+      "site_count": 154,
       "types": {
-        "3": 135,
+        "3": 137,
         "1": 16,
         "0": 1
       },
@@ -36,9 +36,9 @@
     },
     "wangerxiao": {
       "status": "readable",
-      "site_count": 98,
+      "site_count": 99,
       "types": {
-        "3": 98
+        "3": 99
       },
       "global_spider": true,
       "admission": "blocked_pending_rights_and_security_review"
@@ -210,7 +210,7 @@
   "dependency_integrity": {
     "qist-spider": {
       "status": "integrity_ok",
-      "sha256": "75188292f817fc41a6de95b7c96724c8d31a761028cc6afdc9bda295c1fed23e",
+      "sha256": "8afa74b89c2f7d8db61b93a70c1dc02458173bc5584798088fc537cbc6e93022",
       "git_blob_match": true,
       "bytes": 1769748,
       "executed": false,
@@ -432,7 +432,7 @@
   "upstream_dependency_changes": {
     "qist-spider": {
       "status": "unchanged",
-      "sha256": "75188292f817fc41a6de95b7c96724c8d31a761028cc6afdc9bda295c1fed23e",
+      "sha256": "8afa74b89c2f7d8db61b93a70c1dc02458173bc5584798088fc537cbc6e93022",
       "executed": false
     },
     "qist-python": {
@@ -443,13 +443,27 @@
   },
   "upstream_sync": {
     "status": "partial_hold",
-    "upstream_ref": "fdb8a664781346d8f8e532bd5322762e2e7cee93",
+    "upstream_ref": "43277e50e26bab9c9a275540300f1be85e2510aa",
     "blocked_sites": {
       "liangzi": "direct API host changed"
     },
     "held_dependencies": [],
     "affected_sites": [
-      "hongguo"
+      "tsukimi",
+      "xifan",
+      "hongguo",
+      "qimao",
+      "kanju",
+      "duboku",
+      "ikanbot",
+      "hanquan",
+      "bashi",
+      "giri",
+      "huazi",
+      "hema",
+      "weiguan",
+      "haokan",
+      "yiqi"
     ],
     "device_playback": "not_tested",
     "security_review": "unverified",
