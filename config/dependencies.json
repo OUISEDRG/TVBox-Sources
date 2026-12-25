@@ -3,27 +3,27 @@
   "trial_dependencies": [
     {
       "id": "qist-spider",
-      "url": "https://raw.githubusercontent.com/qist/tvbox/6cbba1c99cbdea98109d57fd7131033fb506e720/jar/spider.jar;md5;93329a25dc76e1485e1f97ca740c8ac3",
-      "git_blob": "75c92fa6c9d1a8ad31a3cc9641c14273ebb32daf",
-      "sha256": "5edab05e60982572c34078de929613431cbf5dc2663201fbe1da3fa840036bee",
+      "url": "https://raw.githubusercontent.com/qist/tvbox/38df7886ef46485b9d7a99ee42fe5af46974a628/jar/spider.jar;md5;0bee965f16e9128829fab50d6fa1d873",
+      "git_blob": "66a60449effb6348910cfb9d854252779b216f4f",
+      "sha256": "19682cc622a43da72dfda4fadaeef4438529e66bc6e8194e9e7621eb0f913536",
       "review": "unverified",
-      "upstream_md5": "93329a25dc76e1485e1f97ca740c8ac3",
+      "upstream_md5": "0bee965f16e9128829fab50d6fa1d873",
       "size": 1769748,
       "integrity_baseline": {
         "source": "pinned_upstream_git_blob",
-        "verified_on": "2026-12-25"
+        "verified_on": "2026-12-26"
       }
     },
     {
       "id": "qist-python",
-      "url": "https://raw.githubusercontent.com/qist/tvbox/6cbba1c99cbdea98109d57fd7131033fb506e720/py/%E7%BA%A2%E6%9E%9C%E7%9F%AD%E5%89%A7.py",
+      "url": "https://raw.githubusercontent.com/qist/tvbox/38df7886ef46485b9d7a99ee42fe5af46974a628/py/%E7%BA%A2%E6%9E%9C%E7%9F%AD%E5%89%A7.py",
       "sha256": "a1833bbf4c89a41eb70de7a1149c2c00e4e9d2d92127e706b7de470107a05609",
       "review": "unverified",
       "git_blob": "da45e79e928566c035af23ee040ffb475f680989",
       "size": 461439,
       "integrity_baseline": {
         "source": "pinned_upstream_git_blob",
-        "verified_on": "2026-12-25"
+        "verified_on": "2026-12-26"
       }
     }
   ]
