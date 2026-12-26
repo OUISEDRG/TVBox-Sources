@@ -41,7 +41,7 @@
       "key": "hongguo",
       "name": "红果短剧",
       "type": 3,
-      "api": "https://raw.githubusercontent.com/qist/tvbox/38df7886ef46485b9d7a99ee42fe5af46974a628/py/%E7%BA%A2%E6%9E%9C%E7%9F%AD%E5%89%A7.py",
+      "api": "https://raw.githubusercontent.com/qist/tvbox/705bf37b48a6cb96f43bb91456ce5784d99992df/py/%E7%BA%A2%E6%9E%9C%E7%9F%AD%E5%89%A7.py",
       "genre": "shortdrama"
     },
     {
@@ -133,5 +133,5 @@
   "parses": [],
   "lives": [],
   "wallpaper": "https://raw.githubusercontent.com/OUISEDRG/TVBox-Sources/main/assets/wallpaper.png",
-  "spider": "https://raw.githubusercontent.com/qist/tvbox/38df7886ef46485b9d7a99ee42fe5af46974a628/jar/spider.jar;md5;0bee965f16e9128829fab50d6fa1d873"
+  "spider": "https://raw.githubusercontent.com/qist/tvbox/705bf37b48a6cb96f43bb91456ce5784d99992df/jar/spider.jar;md5;e0f7a48eceb1ae8362355dcee6f226a5"
 }

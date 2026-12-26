@@ -210,7 +210,7 @@
   "dependency_integrity": {
     "qist-spider": {
       "status": "integrity_ok",
-      "sha256": "19682cc622a43da72dfda4fadaeef4438529e66bc6e8194e9e7621eb0f913536",
+      "sha256": "3d9d3f957d82027db95b0f8a0edc99d2f694797cab8a5079b7756fd459ba659a",
       "git_blob_match": true,
       "bytes": 1769748,
       "executed": false,
@@ -432,7 +432,7 @@
   "upstream_dependency_changes": {
     "qist-spider": {
       "status": "unchanged",
-      "sha256": "19682cc622a43da72dfda4fadaeef4438529e66bc6e8194e9e7621eb0f913536",
+      "sha256": "3d9d3f957d82027db95b0f8a0edc99d2f694797cab8a5079b7756fd459ba659a",
       "executed": false
     },
     "qist-python": {
@@ -443,7 +443,7 @@
   },
   "upstream_sync": {
     "status": "partial_hold",
-    "upstream_ref": "38df7886ef46485b9d7a99ee42fe5af46974a628",
+    "upstream_ref": "705bf37b48a6cb96f43bb91456ce5784d99992df",
     "blocked_sites": {
       "liangzi": "direct API host changed"
     },
