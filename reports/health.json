@@ -6,9 +6,9 @@
   "upstream_audit": {
     "qist": {
       "status": "readable",
-      "site_count": 154,
+      "site_count": 153,
       "types": {
-        "3": 137,
+        "3": 136,
         "1": 16,
         "0": 1
       },
@@ -233,8 +233,7 @@
       ]
     },
     "tsukimi": {
-      "status": "unchanged",
-      "changed_fields": []
+      "status": "missing_upstream"
     },
     "xifan": {
       "status": "unchanged",
@@ -409,9 +408,19 @@
     "status": "review_required",
     "issues": [
       {
+        "scope": "upstream_dependency_changes",
+        "id": "qist-spider",
+        "status": "changed_upstream"
+      },
+      {
         "scope": "retained_upstream",
         "id": "liangzi",
         "status": "changed_upstream"
+      },
+      {
+        "scope": "retained_upstream",
+        "id": "tsukimi",
+        "status": "missing_upstream"
       },
       {
         "scope": "manual_isolation",
@@ -431,8 +440,8 @@
   "health_checked_on": "2026-12-27",
   "upstream_dependency_changes": {
     "qist-spider": {
-      "status": "unchanged",
-      "sha256": "3d9d3f957d82027db95b0f8a0edc99d2f694797cab8a5079b7756fd459ba659a",
+      "status": "changed_upstream",
+      "sha256": "734bf72c81b6be2b2f67cb714559404918480b8c68e2a79221407c53582a4eea",
       "executed": false
     },
     "qist-python": {
@@ -442,8 +451,33 @@
     }
   },
   "upstream_sync": {
-    "status": "held_last_config",
-    "reason": "upstream metadata unavailable",
+    "status": "partial_hold",
+    "upstream_ref": "50e658ec32a3c36f016356bdd18e7b1b4e796712",
+    "blocked_sites": {
+      "liangzi": "direct API host changed",
+      "tsukimi": "missing or duplicate retained upstream key",
+      "xifan": "shared dependency held: qist-spider",
+      "qimao": "shared dependency held: qist-spider",
+      "kanju": "shared dependency held: qist-spider",
+      "duboku": "shared dependency held: qist-spider",
+      "ikanbot": "shared dependency held: qist-spider",
+      "hanquan": "shared dependency held: qist-spider",
+      "bashi": "shared dependency held: qist-spider",
+      "giri": "shared dependency held: qist-spider",
+      "huazi": "shared dependency held: qist-spider",
+      "hema": "shared dependency held: qist-spider",
+      "weiguan": "shared dependency held: qist-spider",
+      "haokan": "shared dependency held: qist-spider",
+      "yiqi": "shared dependency held: qist-spider"
+    },
+    "held_dependencies": [
+      "qist-spider"
+    ],
+    "affected_sites": [
+      "hongguo"
+    ],
+    "device_playback": "not_tested",
+    "security_review": "unverified",
     "checked_on": "2026-12-27"
   },
   "release_retest_required": [
