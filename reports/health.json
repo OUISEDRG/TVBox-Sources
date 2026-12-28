@@ -451,8 +451,31 @@
     }
   },
   "upstream_sync": {
-    "status": "held_last_config",
-    "reason": "upstream metadata unavailable",
+    "status": "partial_hold",
+    "upstream_ref": "50e658ec32a3c36f016356bdd18e7b1b4e796712",
+    "blocked_sites": {
+      "liangzi": "direct API host changed",
+      "tsukimi": "missing or duplicate retained upstream key",
+      "xifan": "shared dependency held: qist-spider",
+      "qimao": "shared dependency held: qist-spider",
+      "kanju": "shared dependency held: qist-spider",
+      "duboku": "shared dependency held: qist-spider",
+      "ikanbot": "shared dependency held: qist-spider",
+      "hanquan": "shared dependency held: qist-spider",
+      "bashi": "shared dependency held: qist-spider",
+      "giri": "shared dependency held: qist-spider",
+      "huazi": "shared dependency held: qist-spider",
+      "hema": "shared dependency held: qist-spider",
+      "weiguan": "shared dependency held: qist-spider",
+      "haokan": "shared dependency held: qist-spider",
+      "yiqi": "shared dependency held: qist-spider"
+    },
+    "held_dependencies": [
+      "qist-spider"
+    ],
+    "affected_sites": [],
+    "device_playback": "not_tested",
+    "security_review": "unverified",
     "checked_on": "2026-12-28"
   },
   "release_retest_required": [
