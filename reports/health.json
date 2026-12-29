@@ -236,8 +236,11 @@
       "status": "missing_upstream"
     },
     "xifan": {
-      "status": "unchanged",
-      "changed_fields": []
+      "status": "changed_upstream",
+      "changed_fields": [
+        "searchable",
+        "quickSearch"
+      ]
     },
     "hongguo": {
       "status": "unchanged",
@@ -264,16 +267,25 @@
       "changed_fields": []
     },
     "bashi": {
-      "status": "unchanged",
-      "changed_fields": []
+      "status": "changed_upstream",
+      "changed_fields": [
+        "searchable",
+        "quickSearch"
+      ]
     },
     "giri": {
-      "status": "unchanged",
-      "changed_fields": []
+      "status": "changed_upstream",
+      "changed_fields": [
+        "searchable",
+        "quickSearch"
+      ]
     },
     "huazi": {
-      "status": "unchanged",
-      "changed_fields": []
+      "status": "changed_upstream",
+      "changed_fields": [
+        "searchable",
+        "quickSearch"
+      ]
     },
     "hema": {
       "status": "unchanged",
@@ -423,6 +435,26 @@
         "status": "missing_upstream"
       },
       {
+        "scope": "retained_upstream",
+        "id": "xifan",
+        "status": "changed_upstream"
+      },
+      {
+        "scope": "retained_upstream",
+        "id": "bashi",
+        "status": "changed_upstream"
+      },
+      {
+        "scope": "retained_upstream",
+        "id": "giri",
+        "status": "changed_upstream"
+      },
+      {
+        "scope": "retained_upstream",
+        "id": "huazi",
+        "status": "changed_upstream"
+      },
+      {
         "scope": "manual_isolation",
         "id": "dongpian",
         "status": "review_required"
@@ -441,7 +473,7 @@
   "upstream_dependency_changes": {
     "qist-spider": {
       "status": "changed_upstream",
-      "sha256": "734bf72c81b6be2b2f67cb714559404918480b8c68e2a79221407c53582a4eea",
+      "sha256": "f5429353e3b0d45b942b4f1a2d5ff92465969b80ed1400c8aa7afc8a6a8b9110",
       "executed": false
     },
     "qist-python": {
@@ -451,8 +483,33 @@
     }
   },
   "upstream_sync": {
-    "status": "held_last_config",
-    "reason": "upstream metadata unavailable",
+    "status": "partial_hold",
+    "upstream_ref": "adb68b1b6356299da4b9ac070f05191601b55630",
+    "blocked_sites": {
+      "liangzi": "direct API host changed",
+      "tsukimi": "missing or duplicate retained upstream key",
+      "xifan": "shared dependency held: qist-spider",
+      "qimao": "shared dependency held: qist-spider",
+      "kanju": "shared dependency held: qist-spider",
+      "duboku": "shared dependency held: qist-spider",
+      "ikanbot": "shared dependency held: qist-spider",
+      "hanquan": "shared dependency held: qist-spider",
+      "bashi": "shared dependency held: qist-spider",
+      "giri": "shared dependency held: qist-spider",
+      "huazi": "shared dependency held: qist-spider",
+      "hema": "shared dependency held: qist-spider",
+      "weiguan": "shared dependency held: qist-spider",
+      "haokan": "shared dependency held: qist-spider",
+      "yiqi": "shared dependency held: qist-spider"
+    },
+    "held_dependencies": [
+      "qist-spider"
+    ],
+    "affected_sites": [
+      "hongguo"
+    ],
+    "device_playback": "not_tested",
+    "security_review": "unverified",
     "checked_on": "2026-12-29"
   },
   "release_retest_required": [
