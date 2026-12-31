@@ -6,9 +6,9 @@
   "upstream_audit": {
     "qist": {
       "status": "readable",
-      "site_count": 153,
+      "site_count": 158,
       "types": {
-        "3": 136,
+        "3": 141,
         "1": 16,
         "0": 1
       },
@@ -484,7 +484,7 @@
   },
   "upstream_sync": {
     "status": "partial_hold",
-    "upstream_ref": "adb68b1b6356299da4b9ac070f05191601b55630",
+    "upstream_ref": "e3e288b65d0bff7910bc2104a78249737e408872",
     "blocked_sites": {
       "liangzi": "direct API host changed",
       "tsukimi": "missing or duplicate retained upstream key",
@@ -505,7 +505,9 @@
     "held_dependencies": [
       "qist-spider"
     ],
-    "affected_sites": [],
+    "affected_sites": [
+      "hongguo"
+    ],
     "device_playback": "not_tested",
     "security_review": "unverified",
     "checked_on": "2026-12-31"

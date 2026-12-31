@@ -16,14 +16,14 @@
     },
     {
       "id": "qist-python",
-      "url": "https://raw.githubusercontent.com/qist/tvbox/adb68b1b6356299da4b9ac070f05191601b55630/py/%E7%BA%A2%E6%9E%9C%E7%9F%AD%E5%89%A7.py",
+      "url": "https://raw.githubusercontent.com/qist/tvbox/e3e288b65d0bff7910bc2104a78249737e408872/py/%E7%BA%A2%E6%9E%9C%E7%9F%AD%E5%89%A7.py",
       "sha256": "a1833bbf4c89a41eb70de7a1149c2c00e4e9d2d92127e706b7de470107a05609",
       "review": "unverified",
       "git_blob": "da45e79e928566c035af23ee040ffb475f680989",
       "size": 461439,
       "integrity_baseline": {
         "source": "pinned_upstream_git_blob",
-        "verified_on": "2026-12-29"
+        "verified_on": "2026-12-31"
       }
     }
   ]
