@@ -6,9 +6,9 @@
   "upstream_audit": {
     "qist": {
       "status": "readable",
-      "site_count": 158,
+      "site_count": 153,
       "types": {
-        "3": 141,
+        "3": 136,
         "1": 16,
         "0": 1
       },
@@ -300,8 +300,7 @@
       "changed_fields": []
     },
     "yiqi": {
-      "status": "unchanged",
-      "changed_fields": []
+      "status": "missing_upstream"
     }
   },
   "trial_health": {
@@ -455,6 +454,11 @@
         "status": "changed_upstream"
       },
       {
+        "scope": "retained_upstream",
+        "id": "yiqi",
+        "status": "missing_upstream"
+      },
+      {
         "scope": "manual_isolation",
         "id": "dongpian",
         "status": "review_required"
@@ -473,7 +477,7 @@
   "upstream_dependency_changes": {
     "qist-spider": {
       "status": "changed_upstream",
-      "sha256": "f5429353e3b0d45b942b4f1a2d5ff92465969b80ed1400c8aa7afc8a6a8b9110",
+      "sha256": "59493fbc4d790a727391e6a34df9ed603536899c608243dd89f65022b9f321af",
       "executed": false
     },
     "qist-python": {
@@ -484,10 +488,11 @@
   },
   "upstream_sync": {
     "status": "partial_hold",
-    "upstream_ref": "e3e288b65d0bff7910bc2104a78249737e408872",
+    "upstream_ref": "906bf8cf4ab881dbafe552138da2ac515d073035",
     "blocked_sites": {
       "liangzi": "direct API host changed",
       "tsukimi": "missing or duplicate retained upstream key",
+      "yiqi": "missing or duplicate retained upstream key",
       "xifan": "shared dependency held: qist-spider",
       "qimao": "shared dependency held: qist-spider",
       "kanju": "shared dependency held: qist-spider",
@@ -499,13 +504,14 @@
       "huazi": "shared dependency held: qist-spider",
       "hema": "shared dependency held: qist-spider",
       "weiguan": "shared dependency held: qist-spider",
-      "haokan": "shared dependency held: qist-spider",
-      "yiqi": "shared dependency held: qist-spider"
+      "haokan": "shared dependency held: qist-spider"
     },
     "held_dependencies": [
       "qist-spider"
     ],
-    "affected_sites": [],
+    "affected_sites": [
+      "hongguo"
+    ],
     "device_playback": "not_tested",
     "security_review": "unverified",
     "checked_on": "2027-01-01"
