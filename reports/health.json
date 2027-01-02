@@ -477,7 +477,7 @@
   "upstream_dependency_changes": {
     "qist-spider": {
       "status": "changed_upstream",
-      "sha256": "59493fbc4d790a727391e6a34df9ed603536899c608243dd89f65022b9f321af",
+      "sha256": "088e70cff79e0c295cb7a1590414ff875d2dda6d13e5d93edc449f170e8572de",
       "executed": false
     },
     "qist-python": {
@@ -488,7 +488,7 @@
   },
   "upstream_sync": {
     "status": "partial_hold",
-    "upstream_ref": "906bf8cf4ab881dbafe552138da2ac515d073035",
+    "upstream_ref": "d982fec00126cacbf57f6393d3fa4600aef167a6",
     "blocked_sites": {
       "liangzi": "direct API host changed",
       "tsukimi": "missing or duplicate retained upstream key",
@@ -509,7 +509,9 @@
     "held_dependencies": [
       "qist-spider"
     ],
-    "affected_sites": [],
+    "affected_sites": [
+      "hongguo"
+    ],
     "device_playback": "not_tested",
     "security_review": "unverified",
     "checked_on": "2027-01-02"
